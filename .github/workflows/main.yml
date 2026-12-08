@@ -8,11 +8,12 @@ on:
 jobs:
   build:
     runs-on: macos-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile arm64 dylib for iOS 16.6 (TrollFools)
+      - name: Compile DiscordCustomRPC.dylib
         run: |
           sed -i '' 's/UILayoutConstraintAxisFillEqually/UIStackViewDistributionFillEqually/g' CustomRPC.m
           SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
@@ -26,15 +27,16 @@ jobs:
             -install_name @rpath/DiscordCustomRPC.dylib \
             -framework Foundation \
             -framework UIKit \
+            -framework CoreGraphics \
+            -framework QuartzCore \
             -o DiscordCustomRPC.dylib \
             CustomRPC.m
           codesign -f -s - DiscordCustomRPC.dylib
           file DiscordCustomRPC.dylib
           ls -lh DiscordCustomRPC.dylib
 
-      - name: Upload DiscordCustomRPC.dylib Artifact
+      - name: Upload DiscordCustomRPC.dylib
         uses: actions/upload-artifact@v4
         with:
-          name: DiscordCustomRPC-dylib
+          name: DiscordCustomRPC.dylib
           path: DiscordCustomRPC.dylib
-          if-no-files-found: error
