@@ -14,6 +14,7 @@ jobs:
 
       - name: Compile arm64 dylib for iOS 16.6 (TrollFools)
         run: |
+          sed -i '' 's/UILayoutConstraintAxisFillEqually/UIStackViewDistributionFillEqually/g' CustomRPC.m
           SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
           clang -dynamiclib \
             -arch arm64 \
