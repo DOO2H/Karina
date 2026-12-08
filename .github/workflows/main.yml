@@ -1,0 +1,39 @@
+name: Build DiscordCustomRPC Dylib
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile arm64 dylib for iOS 16.6 (TrollFools)
+        run: |
+          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
+          clang -dynamiclib \
+            -arch arm64 \
+            -isysroot "$SDK_PATH" \
+            -miphoneos-version-min=15.0 \
+            -fobjc-arc \
+            -fvisibility=hidden \
+            -Wall -Wextra -Wno-unused-parameter \
+            -install_name @rpath/DiscordCustomRPC.dylib \
+            -framework Foundation \
+            -framework UIKit \
+            -o DiscordCustomRPC.dylib \
+            CustomRPC.m
+          codesign -f -s - DiscordCustomRPC.dylib
+          file DiscordCustomRPC.dylib
+          ls -lh DiscordCustomRPC.dylib
+
+      - name: Upload DiscordCustomRPC.dylib Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DiscordCustomRPC-dylib
+          path: DiscordCustomRPC.dylib
+          if-no-files-found: error
