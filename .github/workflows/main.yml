@@ -15,12 +15,25 @@ jobs:
 
       - name: Compile DiscordCustomRPC.dylib
         run: |
+          if ! ls -1 | grep -qx "CustomRPC.m"; then
+            echo "::error::CustomRPC.m not found in repo root. Save the hardened code as CustomRPC.m (exact capitalization, not custom.m)."
+            exit 1
+          fi
+
+          # Non-blocking check so you know if the hardened code was pasted into CustomRPC.m
+          if ! grep -q "crpc_isDiscordAPIRequest" CustomRPC.m; then
+            echo "::warning::CustomRPC.m does not contain the anti-logout patches yet. Paste the hardened code into CustomRPC.m before injecting."
+          fi
+
+          # Keep legacy typo safeguard (harmless no-op if already fixed)
           sed -i '' 's/UILayoutConstraintAxisFillEqually/UIStackViewDistributionFillEqually/g' CustomRPC.m
+
           SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
           clang -dynamiclib \
             -arch arm64 \
             -isysroot "$SDK_PATH" \
             -miphoneos-version-min=15.0 \
+            -O2 \
             -fobjc-arc \
             -fvisibility=hidden \
             -Wall -Wextra -Wno-unused-parameter \
@@ -31,7 +44,9 @@ jobs:
             -framework QuartzCore \
             -o DiscordCustomRPC.dylib \
             CustomRPC.m
+
           codesign -f -s - DiscordCustomRPC.dylib
+          codesign --verify --verbose=2 DiscordCustomRPC.dylib
           file DiscordCustomRPC.dylib
           ls -lh DiscordCustomRPC.dylib
 
@@ -40,3 +55,4 @@ jobs:
         with:
           name: DiscordCustomRPC.dylib
           path: DiscordCustomRPC.dylib
+          if-no-files-found: error
