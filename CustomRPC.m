@@ -4,49 +4,49 @@
 
 #pragma mark - Storage Keys & Notifications
 
-static NSString *const kRPCEnabled           = @"crpc_v2_enabled";
-static NSString *const kRPCToken             = @"crpc_v2_token";
-static NSString *const kRPCName              = @"crpc_v2_name";
-static NSString *const kRPCDetails           = @"crpc_v2_details";
-static NSString *const kRPCDetailsURL        = @"crpc_v2_details_url";
-static NSString *const kRPCState             = @"crpc_v2_state";
-static NSString *const kRPCStateURL          = @"crpc_v2_state_url";
-static NSString *const kRPCStatePos          = @"crpc_v3_state_pos";  // 0 = Under Text 1 (Default), 1 = Right of Text 1, 2 = Left of Text 1
-static NSString *const kRPCLine3             = @"crpc_v2_line3";
-static NSString *const kRPCLine3Mode         = @"crpc_v2_line3_mode"; // 0 = Under Text 2 (Line 3), 1 = Right of Text 2, 2 = Left of Text 2
-static NSString *const kRPCType              = @"crpc_v2_type";
-static NSString *const kRPCDisplayType       = @"crpc_v2_display_type";
-static NSString *const kRPCOnlineStatus      = @"crpc_v2_online_status";
-static NSString *const kRPCPlatform          = @"crpc_v2_platform";
-static NSString *const kRPCStreamURL         = @"crpc_v2_stream_url";
-static NSString *const kRPCAppID             = @"crpc_v2_app_id";
-static NSString *const kRPCLargeImage        = @"crpc_v2_large_image";
-static NSString *const kRPCLargeText         = @"crpc_v2_large_text";
-static NSString *const kRPCLargeURL          = @"crpc_v2_large_url";
-static NSString *const kRPCSmallImage        = @"crpc_v2_small_image";
-static NSString *const kRPCSmallText         = @"crpc_v2_small_text";
-static NSString *const kRPCSmallURL          = @"crpc_v2_small_url";
-static NSString *const kRPCPartyEnabled      = @"crpc_v2_party_enabled";
-static NSString *const kRPCPartyLabel        = @"crpc_v2_party_label";
-static NSString *const kRPCPartyMode         = @"crpc_v3_party_mode"; // 0 = Right of Text 2 (Default), 1 = Left of Text 2, 2 = Party Own Line
-static NSString *const kRPCPartyCurrent      = @"crpc_v2_party_current";
-static NSString *const kRPCPartyMax          = @"crpc_v2_party_max";
-static NSString *const kRPCBtn1Label         = @"crpc_v2_btn1_label";
-static NSString *const kRPCBtn1URL           = @"crpc_v2_btn1_url";
-static NSString *const kRPCBtn2Label         = @"crpc_v2_btn2_label";
-static NSString *const kRPCBtn2URL           = @"crpc_v2_btn2_url";
-static NSString *const kRPCStartTime         = @"crpc_v2_start_time";
-static NSString *const kRPCDurationMins      = @"crpc_v2_duration_mins";
-static NSString *const kRPCPresets           = @"crpc_v2_presets";
-static NSString *const kRPCRotateEnabled     = @"crpc_v2_rotate_enabled";
-static NSString *const kRPCRotateInterval    = @"crpc_v2_rotate_interval";
-static NSString *const kRPCTriggerMode       = @"crpc_v2_trigger_mode";
-static NSString *const kRPCAssetCache        = @"crpc_v2_asset_cache";
+static NSString *const kRPCEnabled            = @"crpc_v2_enabled";
+static NSString *const kRPCToken              = @"crpc_v2_token"; // Legacy key — purged on launch, never written
+static NSString *const kRPCName               = @"crpc_v2_name";
+static NSString *const kRPCDetails            = @"crpc_v2_details";
+static NSString *const kRPCDetailsURL         = @"crpc_v2_details_url";
+static NSString *const kRPCState              = @"crpc_v2_state";
+static NSString *const kRPCStateURL           = @"crpc_v2_state_url";
+static NSString *const kRPCLine3              = @"crpc_v2_line3";
+static NSString *const kRPCLine3Mode          = @"crpc_v2_line3_mode"; // 0 = Separate 3rd Line, 1 = Merge w/ Line 2
+static NSString *const kRPCType               = @"crpc_v2_type";
+static NSString *const kRPCDisplayType        = @"crpc_v2_display_type";
+static NSString *const kRPCOnlineStatus       = @"crpc_v2_online_status";
+static NSString *const kRPCPlatform           = @"crpc_v2_platform";
+static NSString *const kRPCStreamURL          = @"crpc_v2_stream_url";
+static NSString *const kRPCAppID              = @"crpc_v2_app_id";
+static NSString *const kRPCLargeImage         = @"crpc_v2_large_image";
+static NSString *const kRPCLargeText          = @"crpc_v2_large_text";
+static NSString *const kRPCLargeURL           = @"crpc_v2_large_url";
+static NSString *const kRPCSmallImage         = @"crpc_v2_small_image";
+static NSString *const kRPCSmallText          = @"crpc_v2_small_text";
+static NSString *const kRPCSmallURL           = @"crpc_v2_small_url";
+static NSString *const kRPCAllowExternalProxy = @"crpc_v2_allow_external_proxy"; // Defaults to NO
+static NSString *const kRPCPartyEnabled       = @"crpc_v2_party_enabled";
+static NSString *const kRPCPartyLabel         = @"crpc_v2_party_label";
+static NSString *const kRPCPartyMode          = @"crpc_v2_party_mode"; // 0 = Own Line (Separate), 1 = Beside Line 2
+static NSString *const kRPCPartyCurrent       = @"crpc_v2_party_current";
+static NSString *const kRPCPartyMax           = @"crpc_v2_party_max";
+static NSString *const kRPCBtn1Label          = @"crpc_v2_btn1_label";
+static NSString *const kRPCBtn1URL            = @"crpc_v2_btn1_url";
+static NSString *const kRPCBtn2Label          = @"crpc_v2_btn2_label";
+static NSString *const kRPCBtn2URL            = @"crpc_v2_btn2_url";
+static NSString *const kRPCStartTime          = @"crpc_v2_start_time";
+static NSString *const kRPCDurationMins       = @"crpc_v2_duration_mins";
+static NSString *const kRPCPresets            = @"crpc_v2_presets";
+static NSString *const kRPCRotateEnabled      = @"crpc_v2_rotate_enabled";
+static NSString *const kRPCRotateInterval     = @"crpc_v2_rotate_interval";
+static NSString *const kRPCTriggerMode        = @"crpc_v2_trigger_mode";
+static NSString *const kRPCAssetCache         = @"crpc_v2_asset_cache";
 
 static NSString *const kRPCStatusNotification    = @"CustomRPCV2StatusDidChange";
 static NSString *const kRPCPresencesNotification = @"CustomRPCV2PresencesDidChange";
 
-#pragma mark - Safe JSON Value Helpers
+#pragma mark - Safe Helpers
 
 static NSString *crpc_str(id val, NSString *fallback) {
     return [val isKindOfClass:[NSString class]] ? (NSString *)val : fallback;
@@ -64,68 +64,14 @@ static BOOL crpc_bool(id val, BOOL fallback) {
     return [val respondsToSelector:@selector(boolValue)] ? [val boolValue] : fallback;
 }
 
-static NSDictionary *crpc_computeTextLines(NSString *rawText1,
-                                           NSString *rawText2,
-                                           NSInteger text2Pos,
-                                           NSString *rawText3,
-                                           NSInteger text3Pos,
-                                           BOOL partyEnabled,
-                                           NSInteger partyMode,
-                                           NSString *rawPartyLabel) {
-    NSString *t1 = rawText1 ?: @"";
-    NSString *t2 = rawText2 ?: @"";
-    NSString *t3 = rawText3 ?: @"";
-    NSString *pLabel = rawPartyLabel ?: @"";
-
-    NSString *line1 = t1;
-    NSString *line2 = @"";
-    NSString *line3 = @"";
-
-    // Step 1: Place Text 2 where user chose (Default: 0 = Under Text 1)
-    if (t2.length > 0) {
-        if (text2Pos == 1) { // Right of Text 1
-            line1 = (line1.length > 0) ? [NSString stringWithFormat:@"%@ • %@", line1, t2] : t2;
-        } else if (text2Pos == 2) { // Left of Text 1
-            line1 = (line1.length > 0) ? [NSString stringWithFormat:@"%@ • %@", t2, line1] : t2;
-        } else { // Under Text 1 (Default)
-            line2 = t2;
-        }
-    }
-
-    // Step 2: Place Text 3 where user chose (Default: 0 = Under Text 2 / Line 3)
-    if (t3.length > 0) {
-        if (text3Pos == 1) { // Right of Text 2
-            line2 = (line2.length > 0) ? [NSString stringWithFormat:@"%@ • %@", line2, t3] : t3;
-        } else if (text3Pos == 2) { // Left of Text 2
-            line2 = (line2.length > 0) ? [NSString stringWithFormat:@"%@ • %@", t3, line2] : t3;
-        } else { // Separate Line 3
-            line3 = t3;
-        }
-    }
-
-    // Step 3: Place Party label without hijacking Text 2 unless user explicitly chose Party Own Line (2)
-    if (partyEnabled) {
-        if (partyMode == 2) { // Party Own Line 2
-            if (line2.length > 0) {
-                line3 = (line3.length > 0) ? [NSString stringWithFormat:@"%@ • %@", line2, line3] : line2;
-            }
-            line2 = pLabel;
-        } else if (partyMode == 1) { // Left of Text 2
-            if (pLabel.length > 0) {
-                line2 = (line2.length > 0) ? [NSString stringWithFormat:@"%@ • %@", pLabel, line2] : pLabel;
-            }
-        } else { // Right of Text 2 (Default)
-            if (pLabel.length > 0) {
-                line2 = (line2.length > 0) ? [NSString stringWithFormat:@"%@ • %@", line2, pLabel] : pLabel;
-            }
-        }
-    }
-
-    return @{
-        @"details": line1,
-        @"state":   line2,
-        @"line3":   line3
-    };
+static BOOL crpc_isDiscordAPIRequest(NSURL *url) {
+    NSString *host = url.host.lowercaseString;
+    if (host.length == 0) return NO;
+    BOOL validHost = [host isEqualToString:@"discord.com"] ||
+                     [host isEqualToString:@"discordapp.com"] ||
+                     [host isEqualToString:@"canary.discord.com"] ||
+                     [host isEqualToString:@"ptb.discord.com"];
+    return validHost && [url.path hasPrefix:@"/api/"];
 }
 
 #pragma mark - Gateway & Presence Manager
@@ -139,6 +85,11 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 @property (nonatomic, strong) NSTimer *variableTimer;
 @property (nonatomic, strong) NSTimer *debounceTimer;
 
+@property (atomic, copy)      NSString *sessionToken; // In-memory only
+@property (nonatomic, assign) BOOL fatalCloseHit;
+@property (nonatomic, assign) NSInteger retryCount;
+@property (nonatomic, copy)   NSString *pendingLookupQuery;
+
 @property (nonatomic, strong) NSNumber *lastSeq;
 @property (nonatomic, copy)   NSString *sessionID;
 @property (nonatomic, copy)   NSString *resumeGatewayURL;
@@ -148,16 +99,9 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 @property (nonatomic, assign) NSInteger rotationIndex;
 @property (nonatomic, assign) NSTimeInterval lastHeartbeatSentAt;
 @property (nonatomic, assign) NSInteger lastPingMs;
-@property (nonatomic, assign) BOOL heartbeatAckReceived;
-@property (nonatomic, assign) NSInteger missedHeartbeatAcks;
-@property (nonatomic, assign) NSUInteger connectionGeneration;
-@property (nonatomic, assign) NSInteger reconnectAttempt;
-@property (nonatomic, assign) BOOL reconnectScheduled;
 @property (nonatomic, assign) NSTimeInterval lastPresenceSentAt;
-@property (nonatomic, copy)   NSString *lastPresenceFingerprint;
 
 @property (nonatomic, copy)   NSString *statusText;
-@property (nonatomic, copy)   NSString *lookupStatusText;
 @property (nonatomic, strong) NSMutableArray<NSString *> *logs;
 
 // Live tracked Discord users & presences for "Copy Someone's Activity"
@@ -169,11 +113,13 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 - (void)logMessage:(NSString *)msg;
 - (void)captureToken:(NSString *)token;
 - (BOOL)hasValidToken;
+- (void)resetRetryStateForUserAction;
 - (long long)currentStartTimestampMs;
 - (void)connectIfEnabled;
 - (void)startPassiveListenerForCopy;
 - (void)stopPassiveListenerIfRPCDisabled;
 - (void)disconnectForceFreshSession:(BOOL)clearSession;
+- (void)disconnectForceFreshSession:(BOOL)clearSession status:(NSString *)statusText;
 - (void)schedulePresenceUpdate;
 - (void)resetTimerNow;
 - (NSString *)resolveDynamicVariables:(NSString *)input;
@@ -195,15 +141,19 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         instance = [[CustomRPCManager alloc] init];
-        instance.statusText = @"Idle";
-        instance.lookupStatusText = @"";
+        instance.statusText = @"Idle (manual connect)";
         instance.logs = [NSMutableArray array];
         instance.lastPingMs = -1;
-        instance.heartbeatAckReceived = YES;
-        instance.missedHeartbeatAcks = 0;
         instance.trackedUsers = [NSMutableDictionary dictionary];
         instance.trackedPresences = [NSMutableDictionary dictionary];
         instance.knownGuildIDs = [NSMutableArray array];
+
+        // Purge any legacy persisted token so dead tokens never survive restarts
+        NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+        if ([ud objectForKey:kRPCToken] != nil) {
+            [ud removeObjectForKey:kRPCToken];
+            [ud synchronize];
+        }
     });
     return instance;
 }
@@ -231,8 +181,17 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 }
 
 - (BOOL)hasValidToken {
-    NSString *token = [[NSUserDefaults standardUserDefaults] stringForKey:kRPCToken];
-    return (token != nil && token.length >= 30);
+    NSString *tok = self.sessionToken;
+    return (tok != nil && tok.length >= 30);
+}
+
+- (void)resetRetryStateForUserAction {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        self.retryCount = 0;
+        if ([self hasValidToken]) {
+            self.fatalCloseHit = NO;
+        }
+    });
 }
 
 - (void)captureToken:(NSString *)token {
@@ -241,16 +200,15 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     if (trimmed.length < 30) return;
     if ([trimmed hasPrefix:@"Bearer "] || [trimmed hasPrefix:@"Bot "] || [trimmed hasPrefix:@"Basic "]) return;
 
-    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
-    NSString *existing = [ud stringForKey:kRPCToken];
-    if (![existing isEqualToString:trimmed]) {
-        [ud setObject:trimmed forKey:kRPCToken];
-        [ud synchronize];
-        [self logMessage:@"Captured Discord session token."];
-        if (([ud boolForKey:kRPCEnabled] || self.passiveListenerActive) && !self.isConnected && !self.isConnecting) {
-            [self connectIfEnabled];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (![self.sessionToken isEqualToString:trimmed]) {
+            self.sessionToken = trimmed;
+            self.fatalCloseHit = NO;
+            self.retryCount = 0;
+            // Never auto-connect here — wait for explicit Apply / Start Live Scan
+            [self logMessage:@"Captured in-memory Discord API token."];
         }
-    }
+    });
 }
 
 #pragma mark - Dynamic Variables
@@ -322,7 +280,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     [self logMessage:@"Activity timer reset to 00:00."];
 }
 
-#pragma mark - External Image URL Proxy (mp:external)
+#pragma mark - External Image URL Proxy (Guarded — OFF by default)
 
 - (NSString *)cachedExternalAssetForURL:(NSString *)rawURL {
     if (![rawURL isKindOfClass:[NSString class]] || rawURL.length == 0) return nil;
@@ -340,7 +298,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 - (void)resolveExternalAssetsIfNeededWithCompletion:(void (^)(void))completion {
     NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
     NSString *appID = [[ud stringForKey:kRPCAppID] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    NSString *token = [ud stringForKey:kRPCToken];
+    NSString *token = self.sessionToken;
 
     NSMutableArray<NSString *> *urlsToResolve = [NSMutableArray array];
     NSString *largeImg = [[ud stringForKey:kRPCLargeImage] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
@@ -355,7 +313,25 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         }
     }
 
-    if (urlsToResolve.count == 0 || appID.length < 10 || token.length < 30) {
+    if (urlsToResolve.count == 0) {
+        if (completion) completion();
+        return;
+    }
+
+    // Avoid bare POST /external-assets REST calls unless user explicitly opts in
+    if (![ud boolForKey:kRPCAllowExternalProxy]) {
+        [self logMessage:@"Skipped /external-assets call (safety guard). Use Dev Portal asset keys or enable proxy toggle."];
+        if (completion) completion();
+        return;
+    }
+
+    if (appID.length < 10) {
+        [self logMessage:@"App ID required to proxy external https:// image URLs."];
+        if (completion) completion();
+        return;
+    }
+
+    if (token.length < 30) {
         if (completion) completion();
         return;
     }
@@ -444,7 +420,6 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
     NSString *text3 = [[self resolveDynamicVariables:[ud stringForKey:kRPCLine3]]
         stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    NSInteger text2Pos  = [ud integerForKey:kRPCStatePos];
     NSInteger line3Mode = [ud integerForKey:kRPCLine3Mode];
 
     BOOL partyEnabled = [self isPartyEnabledInDefaults:ud];
@@ -455,16 +430,44 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     NSInteger pMax = [ud integerForKey:kRPCPartyMax];
     BOOL hasPartySize = (partyEnabled && pCur > 0 && pMax >= pCur);
 
-    NSDictionary *computed = crpc_computeTextLines(text1, text2, text2Pos, text3, line3Mode, partyEnabled, partyMode, partyLabel);
-    NSString *finalDetails   = computed[@"details"] ?: @"";
-    NSString *finalState     = computed[@"state"] ?: @"";
-    NSString *extraThirdLine = computed[@"line3"] ?: @"";
+    NSString *finalDetails = text1 ?: @"";
+    NSString *finalState   = text2 ?: @"";
+    NSString *extraThirdLine = @"";
 
-    if (hasPartySize) {
-        activity[@"party"] = @{
-            @"id": @"crpc_party",
-            @"size": @[@(pCur), @(pMax)]
-        };
+    if (text3.length > 0) {
+        if (line3Mode == 1) {
+            finalState = (finalState.length > 0)
+                ? [NSString stringWithFormat:@"%@ • %@", finalState, text3]
+                : text3;
+        } else {
+            extraThirdLine = text3;
+        }
+    }
+
+    if (partyEnabled) {
+        if (partyMode == 0) {
+            if (finalState.length > 0) {
+                finalDetails = (finalDetails.length > 0)
+                    ? [NSString stringWithFormat:@"%@ • %@", finalDetails, finalState]
+                    : finalState;
+            }
+            finalState = partyLabel ?: @"";
+        } else {
+            if (partyLabel.length > 0) {
+                finalState = (finalState.length > 0)
+                    ? [NSString stringWithFormat:@"%@ • %@", finalState, partyLabel]
+                    : partyLabel;
+            }
+        }
+        if (hasPartySize) {
+            if (finalState.length == 0) {
+                finalState = @" ";
+            }
+            activity[@"party"] = @{
+                @"id": @"crpc_party",
+                @"size": @[@(pCur), @(pMax)]
+            };
+        }
     }
 
     if (finalDetails.length > 0) {
@@ -633,14 +636,6 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
             for (NSDictionary *r in rels) {
                 if ([r isKindOfClass:[NSDictionary class]]) {
                     [self recordUserObject:r[@"user"]];
-                }
-            }
-
-            NSArray *privChans = [d[@"private_channels"] isKindOfClass:[NSArray class]] ? d[@"private_channels"] : nil;
-            for (NSDictionary *ch in privChans) {
-                if ([ch isKindOfClass:[NSDictionary class]]) {
-                    NSArray *recips = [ch[@"recipients"] isKindOfClass:[NSArray class]] ? ch[@"recipients"] : nil;
-                    for (NSDictionary *ru in recips) [self recordUserObject:ru];
                 }
             }
 
@@ -835,7 +830,6 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         @"details_url":   detailsURL,
         @"state":         state,
         @"state_url":     stateURL,
-        @"state_pos":     @0,
         @"line3":         line3,
         @"line3_mode":    @0,
         @"type":          @(type),
@@ -852,7 +846,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         @"small_url":     smallURL,
         @"party_enabled": @(partyEnabled),
         @"party_label":   @"",
-        @"party_mode":    @0,
+        @"party_mode":    @1,
         @"party_current": @(partyCur),
         @"party_max":     @(partyMax),
         @"btn1_label":    btn1L,
@@ -905,217 +899,60 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     return results;
 }
 
-- (void)updateCopyLookupStatus:(NSString *)text {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        self.lookupStatusText = text ?: @"";
-        [[NSNotificationCenter defaultCenter] postNotificationName:kRPCPresencesNotification object:nil];
-    });
-}
-
-- (NSString *)findTrackedUserIDForUsername:(NSString *)rawQuery {
-    NSString *needle = [[rawQuery stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] lowercaseString];
-    needle = [needle stringByReplacingOccurrencesOfString:@"@" withString:@""];
-    if (needle.length == 0) return nil;
-
-    // Exact match first
-    for (NSString *uid in self.trackedUsers) {
-        NSDictionary *u = self.trackedUsers[uid];
-        NSString *uname = [crpc_str(u[@"username"], @"") lowercaseString];
-        NSString *gname = [crpc_str(u[@"global_name"], @"") lowercaseString];
-        if ([uname isEqualToString:needle] || [gname isEqualToString:needle]) {
-            return uid;
-        }
-    }
-    // Partial match second
-    for (NSString *uid in self.trackedUsers) {
-        NSDictionary *u = self.trackedUsers[uid];
-        NSString *uname = [crpc_str(u[@"username"], @"") lowercaseString];
-        NSString *gname = [crpc_str(u[@"global_name"], @"") lowercaseString];
-        if ((uname.length > 0 && [uname containsString:needle]) ||
-            (gname.length > 0 && [gname containsString:needle])) {
-            return uid;
-        }
-    }
-    return nil;
-}
-
 - (void)requestPresenceLookupForQuery:(NSString *)query {
-    NSString *cleaned = [query stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    // Strip Discord mention syntax <@123456> or <@!123456> and leading @
-    cleaned = [cleaned stringByReplacingOccurrencesOfString:@"<@!" withString:@""];
-    cleaned = [cleaned stringByReplacingOccurrencesOfString:@"<@" withString:@""];
-    cleaned = [cleaned stringByReplacingOccurrencesOfString:@">" withString:@""];
-    cleaned = [cleaned stringByReplacingOccurrencesOfString:@"@" withString:@""];
-    cleaned = [cleaned stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    if (cleaned.length == 0) return;
+    NSString *trimmed = [query stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (trimmed.length == 0) return;
 
     dispatch_async(dispatch_get_main_queue(), ^{
-        if (![self hasValidToken]) {
-            [self updateCopyLookupStatus:@"Token missing — open any Discord channel first, then try again."];
-            return;
-        }
         if (!self.isConnected) {
-            [self updateCopyLookupStatus:@"Connecting to Gateway first... tap Fetch ID again in 2 seconds."];
+            self.pendingLookupQuery = trimmed;
             [self startPassiveListenerForCopy];
             return;
         }
 
-        BOOL isNumericID = (cleaned.length >= 16 && cleaned.length <= 21 &&
-                            [cleaned rangeOfCharacterFromSet:[[NSCharacterSet decimalDigitCharacterSet] invertedSet]].location == NSNotFound);
-
-        NSString *resolvedUID = isNumericID ? cleaned : [self findTrackedUserIDForUsername:cleaned];
-
-        if (resolvedUID.length > 0) {
-            // 1) Already in live presence cache?
-            NSDictionary *existingPres = self.trackedPresences[resolvedUID];
-            if (existingPres && [existingPres[@"activities"] count] > 0) {
-                [self updateCopyLookupStatus:[NSString stringWithFormat:@"Found live activity for %@!", cleaned]];
-                return;
-            }
-
-            [self updateCopyLookupStatus:[NSString stringWithFormat:@"Looking up shared servers for %@...", cleaned]];
-
-            // 2) Safe REST lookup for mutual guilds (never disconnects WebSocket)
-            NSString *token = [[NSUserDefaults standardUserDefaults] stringForKey:kRPCToken];
-            NSString *urlStr = [NSString stringWithFormat:@"https://discord.com/api/v9/users/%@/profile?with_mutual_guilds=true&with_mutual_friends_count=false", resolvedUID];
-            NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:urlStr]];
-            req.timeoutInterval = 10.0;
-            [req setValue:token forHTTPHeaderField:@"Authorization"];
-            [req setValue:@"application/json" forHTTPHeaderField:@"Content-Type"];
-
-            __weak typeof(self) weakSelf = self;
-            [[[NSURLSession sharedSession] dataTaskWithRequest:req completionHandler:^(NSData *data, NSURLResponse *resp, NSError *err) {
-                __strong typeof(weakSelf) strongSelf = weakSelf;
-                if (!strongSelf) return;
-
-                NSMutableArray<NSString *> *targetGuilds = [NSMutableArray array];
-                NSString *foundDisplay = resolvedUID;
-
-                if (data && !err) {
-                    NSDictionary *json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
-                    if ([json isKindOfClass:[NSDictionary class]]) {
-                        NSDictionary *uObj = [json[@"user"] isKindOfClass:[NSDictionary class]] ? json[@"user"] : nil;
-                        if (uObj) {
-                            NSString *uName = crpc_str(uObj[@"username"], @"");
-                            if (uName.length > 0) foundDisplay = [NSString stringWithFormat:@"@%@", uName];
-                            dispatch_async(dispatch_get_main_queue(), ^{
-                                [strongSelf recordUserObject:uObj];
-                            });
-                        }
-                        NSArray *mutuals = [json[@"mutual_guilds"] isKindOfClass:[NSArray class]] ? json[@"mutual_guilds"] : nil;
-                        for (NSDictionary *mg in mutuals) {
-                            if ([mg isKindOfClass:[NSDictionary class]]) {
-                                NSString *gid = crpc_str(mg[@"id"], @"");
-                                if (gid.length > 0) [targetGuilds addObject:gid];
-                            }
-                        }
-                    }
-                }
-
-                dispatch_async(dispatch_get_main_queue(), ^{
-                    if (targetGuilds.count == 0 && strongSelf.knownGuildIDs.count > 0) {
-                        NSUInteger fallbackCount = MIN(strongSelf.knownGuildIDs.count, (NSUInteger)6);
-                        [targetGuilds addObjectsFromArray:[strongSelf.knownGuildIDs subarrayWithRange:NSMakeRange(0, fallbackCount)]];
-                    }
-
-                    if (!strongSelf.isConnected || targetGuilds.count == 0) {
-                        [strongSelf updateCopyLookupStatus:@"No shared servers found for that User ID (you must share a server or be friends)."];
-                        return;
-                    }
-
-                    NSUInteger sendCount = MIN(targetGuilds.count, (NSUInteger)6);
-                    [strongSelf updateCopyLookupStatus:[NSString stringWithFormat:@"Fetching live activity for %@ across %lu server(s)...", foundDisplay, (unsigned long)sendCount]];
-                    [strongSelf logMessage:[NSString stringWithFormat:@"Requesting presence for %@ in %lu server(s).", foundDisplay, (unsigned long)sendCount]];
-
-                    for (NSUInteger i = 0; i < sendCount; i++) {
-                        NSString *gid = targetGuilds[i];
-                        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(i * 450 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
-                            if (!strongSelf.isConnected) return;
-                            // CRITICAL for Discord user gateway v9: guild_id MUST be an ARRAY!
-                            [strongSelf sendJSON:@{
-                                @"op": @8,
-                                @"d": @{
-                                    @"guild_id": @[ gid ],
-                                    @"user_ids": @[ resolvedUID ],
-                                    @"presences": @YES
-                                }
-                            }];
-                        });
-                    }
-
-                    // Friendly result check after server responses arrive
-                    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((sendCount * 450 + 2200) * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
-                        NSDictionary *pres = strongSelf.trackedPresences[resolvedUID];
-                        NSArray *acts = [pres[@"activities"] isKindOfClass:[NSArray class]] ? pres[@"activities"] : @[];
-                        BOOL hasNonCustom = NO;
-                        for (NSDictionary *a in acts) {
-                            if ([a isKindOfClass:[NSDictionary class]] && crpc_int(a[@"type"], 0) != 4) {
-                                hasNonCustom = YES;
-                                break;
-                            }
-                        }
-                        if (hasNonCustom) {
-                            [strongSelf updateCopyLookupStatus:[NSString stringWithFormat:@"Found live activity for %@! Tap the row below to copy.", foundDisplay]];
-                        } else {
-                            [strongSelf updateCopyLookupStatus:[NSString stringWithFormat:@"Checked %@ — no active Game/Spotify/RPC showing right now (offline, invisible, or activity hidden).", foundDisplay]];
-                        }
-                    });
-                });
-            }] resume];
-            return;
-        }
-
-        // 3) Username not yet cached locally -> safely search up to 5 servers spaced 650ms apart using array guild_id
         if (self.knownGuildIDs.count == 0) {
-            [self updateCopyLookupStatus:@"Server list still loading — wait 2 seconds or paste their numeric User ID."];
+            [self logMessage:@"Connected, waiting for server list before searching."];
             return;
         }
-        NSUInteger maxGuilds = MIN(self.knownGuildIDs.count, (NSUInteger)5);
-        [self updateCopyLookupStatus:[NSString stringWithFormat:@"Searching %lu server(s) for '@%@'...", (unsigned long)maxGuilds, cleaned]];
-        [self logMessage:[NSString stringWithFormat:@"Safely searching %lu server(s) for '%@'...", (unsigned long)maxGuilds, cleaned]];
 
+        BOOL isNumericID = (trimmed.length >= 16 && trimmed.length <= 21 &&
+                            [trimmed rangeOfCharacterFromSet:[[NSCharacterSet decimalDigitCharacterSet] invertedSet]].location == NSNotFound);
+
+        NSUInteger maxGuilds = MIN(self.knownGuildIDs.count, (NSUInteger)15);
         for (NSUInteger i = 0; i < maxGuilds; i++) {
             NSString *gid = self.knownGuildIDs[i];
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(i * 650 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(i * 150 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
                 if (!self.isConnected) return;
-                [self sendJSON:@{
-                    @"op": @8,
-                    @"d": @{
-                        @"guild_id": @[ gid ],
-                        @"query": cleaned,
-                        @"limit": @10,
-                        @"presences": @YES
-                    }
-                }];
+                NSDictionary *d = isNumericID
+                    ? @{ @"guild_id": gid, @"user_ids": @[ trimmed ], @"presences": @YES }
+                    : @{ @"guild_id": gid, @"query": trimmed, @"limit": @10, @"presences": @YES };
+                [self sendJSON:@{ @"op": @8, @"d": d }];
             });
         }
-
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((maxGuilds * 650 + 2200) * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
-            NSString *uidAfter = [self findTrackedUserIDForUsername:cleaned];
-            if (uidAfter.length > 0 && self.trackedPresences[uidAfter] != nil) {
-                [self updateCopyLookupStatus:[NSString stringWithFormat:@"Found '@%@'! Tap the row below to copy.", cleaned]];
-            } else if (uidAfter.length > 0) {
-                [self updateCopyLookupStatus:[NSString stringWithFormat:@"Found '@%@', but they have no active Game/Spotify/RPC right now.", cleaned]];
-            } else {
-                [self updateCopyLookupStatus:[NSString stringWithFormat:@"No match for '@%@' in first %lu servers. Tip: paste their numeric User ID for exact mutual-server lookup!", cleaned, (unsigned long)maxGuilds]];
-            }
-        });
+        [self logMessage:[NSString stringWithFormat:@"Searching %lu server(s) for '%@'...", (unsigned long)maxGuilds, trimmed]];
     });
 }
 
-#pragma mark - Rate-Limited Gateway Messaging
+#pragma mark - Rate-Limited Gateway Messaging (5.0s Debounce Floor)
 
 - (void)schedulePresenceUpdate {
     dispatch_async(dispatch_get_main_queue(), ^{
         if (![[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled]) {
             if (!self.passiveListenerActive) {
-                [self disconnectForceFreshSession:YES];
+                [self disconnectForceFreshSession:YES status:@"Disabled"];
             }
+            return;
+        }
+
+        if (self.fatalCloseHit) {
+            [self logMessage:@"Blocked auto-update after fatal close. Tap Apply to retry."];
             return;
         }
 
         [self resolveExternalAssetsIfNeededWithCompletion:^{
             dispatch_async(dispatch_get_main_queue(), ^{
+                if (![[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled] || self.fatalCloseHit) return;
+
                 if (!self.isConnected) {
                     [self connectIfEnabled];
                     return;
@@ -1123,11 +960,11 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 
                 NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
                 NSTimeInterval elapsed = now - self.lastPresenceSentAt;
-                if (elapsed >= 4.0) {
+                if (elapsed >= 5.0) {
                     [self flushPresenceNow];
                 } else {
                     [self.debounceTimer invalidate];
-                    NSTimeInterval delay = 4.0 - elapsed;
+                    NSTimeInterval delay = 5.0 - elapsed;
                     __weak typeof(self) weakSelf = self;
                     self.debounceTimer = [NSTimer scheduledTimerWithTimeInterval:delay repeats:NO block:^(NSTimer * _Nonnull timer) {
                         [weakSelf flushPresenceNow];
@@ -1139,24 +976,12 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 }
 
 - (void)flushPresenceNow {
-    [self flushPresenceForce:NO];
-}
-
-- (void)flushPresenceForce:(BOOL)force {
+    [self.debounceTimer invalidate];
+    self.debounceTimer = nil;
     if (!self.isConnected || !self.wsTask) return;
     if (![[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled]) return;
-
-    NSDictionary *payload = [self buildPresenceData];
-    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:payload options:NSJSONWritingSortedKeys error:nil];
-    NSString *fingerprint = jsonData ? [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding] : @"";
-
-    if (!force && fingerprint.length > 0 && [fingerprint isEqualToString:self.lastPresenceFingerprint]) {
-        return;
-    }
-
-    self.lastPresenceFingerprint = fingerprint;
     self.lastPresenceSentAt = [[NSDate date] timeIntervalSince1970];
-    [self sendJSON:@{ @"op": @3, @"d": payload }];
+    [self sendJSON:@{ @"op": @3, @"d": [self buildPresenceData] }];
     [self updateStatus:@"Connected • Activity Live"];
     [self logMessage:@"Sent Presence Update (Op 3)."];
 }
@@ -1177,7 +1002,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     }];
 }
 
-#pragma mark - Gateway Connection & Resume (Op 6)
+#pragma mark - Gateway Connection, Resume (Op 6) & Fatal-Code Protection
 
 - (void)startPassiveListenerForCopy {
     dispatch_async(dispatch_get_main_queue(), ^{
@@ -1191,18 +1016,21 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 - (void)stopPassiveListenerIfRPCDisabled {
     dispatch_async(dispatch_get_main_queue(), ^{
         self.passiveListenerActive = NO;
+        self.pendingLookupQuery = nil;
         if (![[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled]) {
-            [self disconnectForceFreshSession:YES];
+            [self disconnectForceFreshSession:YES status:@"Scanner stopped"];
         }
     });
 }
 
 - (void)connectIfEnabled {
     dispatch_async(dispatch_get_main_queue(), ^{
+        if (self.fatalCloseHit) return;
+
         NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
         BOOL rpcEnabled = [ud boolForKey:kRPCEnabled];
         if (!rpcEnabled && !self.passiveListenerActive) {
-            [self disconnectForceFreshSession:YES];
+            [self disconnectForceFreshSession:YES status:@"Disconnected"];
             return;
         }
         if (![self hasValidToken]) {
@@ -1214,7 +1042,9 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         self.isConnecting = YES;
         void (^openSocket)(void) = ^{
             dispatch_async(dispatch_get_main_queue(), ^{
-                if (![[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled] && !self.passiveListenerActive) {
+                if (self.fatalCloseHit ||
+                    (![[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled] && !self.passiveListenerActive) ||
+                    ![self hasValidToken]) {
                     self.isConnecting = NO;
                     return;
                 }
@@ -1223,42 +1053,22 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
                     ? self.resumeGatewayURL
                     : @"wss://gateway.discord.gg";
 
-                NSString *fullURLStr = [gatewayBase containsString:@"?"]
-                    ? gatewayBase
-                    : ([gatewayBase hasSuffix:@"/"]
-                        ? [NSString stringWithFormat:@"%@?v=9&encoding=json", gatewayBase]
-                        : [NSString stringWithFormat:@"%@/?v=9&encoding=json", gatewayBase]);
+                NSString *fullURLStr = [gatewayBase hasSuffix:@"/"]
+                    ? [NSString stringWithFormat:@"%@?v=10&encoding=json", gatewayBase]
+                    : [NSString stringWithFormat:@"%@/?v=10&encoding=json", gatewayBase];
 
                 NSURL *url = [NSURL URLWithString:fullURLStr];
                 if (!url) {
-                    url = [NSURL URLWithString:@"wss://gateway.discord.gg/?v=9&encoding=json"];
+                    url = [NSURL URLWithString:@"wss://gateway.discord.gg/?v=10&encoding=json"];
                 }
-
-                // Tear down any lingering session/timers cleanly before opening a new socket
-                [self.heartbeatTimer invalidate];
-                self.heartbeatTimer = nil;
-                if (self.wsTask) {
-                    [self.wsTask cancelWithCloseCode:NSURLSessionWebSocketCloseCodeNormalClosure reason:nil];
-                    self.wsTask = nil;
-                }
-                if (self.session) {
-                    [self.session invalidateAndCancel];
-                    self.session = nil;
-                }
-
-                self.connectionGeneration++;
-                self.heartbeatAckReceived = YES;
-                self.missedHeartbeatAcks = 0;
-                self.reconnectScheduled = NO;
 
                 [self updateStatus:(self.sessionID.length > 0 ? @"Resuming session..." : @"Connecting to Gateway...")];
-                [self logMessage:[NSString stringWithFormat:@"Connecting to %@ (v9)", url.host ?: @"gateway.discord.gg"]];
+                [self logMessage:[NSString stringWithFormat:@"Connecting to %@", url.host ?: @"gateway.discord.gg"]];
 
                 NSURLSessionConfiguration *cfg = [NSURLSessionConfiguration defaultSessionConfiguration];
                 cfg.waitsForConnectivity = YES;
                 self.session = [NSURLSession sessionWithConfiguration:cfg];
                 NSURLSessionWebSocketTask *task = [self.session webSocketTaskWithURL:url];
-                task.maximumMessageSize = 64 * 1024 * 1024; // CRITICAL: fixes iOS 1 MB drop/reconnect loop!
                 self.wsTask = task;
                 [task resume];
                 [self listenOnTask:task];
@@ -1273,106 +1083,56 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     });
 }
 
-- (void)scheduleReconnectWithDelay:(NSTimeInterval)delay {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        if (self.reconnectScheduled) return;
-        if (![[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled] && !self.passiveListenerActive) return;
-
-        self.reconnectScheduled = YES;
-        NSUInteger gen = self.connectionGeneration;
-        [self updateStatus:[NSString stringWithFormat:@"Reconnecting in %.0fs...", delay]];
-
-        __weak typeof(self) weakSelf = self;
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            __strong typeof(weakSelf) strongSelf = weakSelf;
-            if (!strongSelf) return;
-            strongSelf.reconnectScheduled = NO;
-            if (strongSelf.connectionGeneration != gen) return;
-            [strongSelf connectIfEnabled];
-        });
-    });
+- (void)disconnectForceFreshSession:(BOOL)clearSession {
+    [self disconnectForceFreshSession:clearSession status:@"Disconnected"];
 }
 
-- (void)disconnectForceFreshSession:(BOOL)clearSession {
+- (void)disconnectForceFreshSession:(BOOL)clearSession status:(NSString *)statusText {
     dispatch_async(dispatch_get_main_queue(), ^{
-        self.connectionGeneration++;
-        self.reconnectScheduled = NO;
         [self.heartbeatTimer invalidate];
         self.heartbeatTimer = nil;
         [self.debounceTimer invalidate];
         self.debounceTimer = nil;
 
         if (self.wsTask) {
-            [self.wsTask cancelWithCloseCode:NSURLSessionWebSocketCloseCodeNormalClosure reason:nil];
+            NSURLSessionWebSocketTask *oldTask = self.wsTask;
             self.wsTask = nil;
+            [oldTask cancelWithCloseCode:NSURLSessionWebSocketCloseCodeNormalClosure reason:nil];
         }
         if (self.session) {
-            [self.session invalidateAndCancel];
+            NSURLSession *oldSession = self.session;
             self.session = nil;
+            [oldSession invalidateAndCancel];
         }
         if (clearSession) {
             self.sessionID = nil;
             self.resumeGatewayURL = nil;
             self.lastSeq = nil;
-            self.lastPresenceFingerprint = nil;
         }
         self.isConnected = NO;
         self.isConnecting = NO;
-        [self updateStatus:@"Disconnected"];
-    });
-}
-
-- (void)sendHeartbeatTickForGeneration:(NSUInteger)gen {
-    if (self.connectionGeneration != gen || !self.wsTask) return;
-    if (!self.heartbeatAckReceived) {
-        self.missedHeartbeatAcks++;
-        if (self.missedHeartbeatAcks >= 2) {
-            [self logMessage:@"Missed 2 heartbeat ACKs — resuming session..."];
-            [self disconnectForceFreshSession:NO];
-            [self scheduleReconnectWithDelay:2.0];
-            return;
+        if (statusText.length > 0) {
+            self.statusText = statusText;
+            [[NSNotificationCenter defaultCenter] postNotificationName:kRPCStatusNotification object:nil];
         }
-    } else {
-        self.missedHeartbeatAcks = 0;
-    }
-
-    self.heartbeatAckReceived = NO;
-    self.lastHeartbeatSentAt = [[NSDate date] timeIntervalSince1970];
-    id seq = self.lastSeq ?: [NSNull null];
-    [self sendJSON:@{ @"op": @1, @"d": seq }];
+    });
 }
 
 - (void)startHeartbeat:(double)intervalMs {
     dispatch_async(dispatch_get_main_queue(), ^{
         [self.heartbeatTimer invalidate];
-        self.heartbeatTimer = nil;
-        self.heartbeatAckReceived = YES;
-        self.missedHeartbeatAcks = 0;
-
-        NSUInteger gen = self.connectionGeneration;
-        NSTimeInterval sec = MAX(5.0, intervalMs / 1000.0);
-        NSTimeInterval firstDelay = MAX(2.0, sec * 0.25);
-
         __weak typeof(self) weakSelf = self;
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(firstDelay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            __strong typeof(weakSelf) strongSelf = weakSelf;
-            if (!strongSelf || strongSelf.connectionGeneration != gen || !strongSelf.wsTask) return;
-            [strongSelf sendHeartbeatTickForGeneration:gen];
-            strongSelf.heartbeatTimer = [NSTimer scheduledTimerWithTimeInterval:sec repeats:YES block:^(NSTimer * _Nonnull timer) {
-                __strong typeof(weakSelf) inner = weakSelf;
-                if (!inner || inner.connectionGeneration != gen) {
-                    [timer invalidate];
-                    return;
-                }
-                [inner sendHeartbeatTickForGeneration:gen];
-            }];
-        });
+        NSTimeInterval sec = MAX(5.0, intervalMs / 1000.0);
+        self.heartbeatTimer = [NSTimer scheduledTimerWithTimeInterval:sec repeats:YES block:^(NSTimer * _Nonnull timer) {
+            weakSelf.lastHeartbeatSentAt = [[NSDate date] timeIntervalSince1970];
+            id seq = weakSelf.lastSeq ?: [NSNull null];
+            [weakSelf sendJSON:@{ @"op": @1, @"d": seq }];
+        }];
     });
 }
 
 - (void)sendIdentifyOrResume {
-    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
-    NSString *token = [ud stringForKey:kRPCToken];
+    NSString *token = self.sessionToken;
     if (token.length < 30) return;
 
     if (self.sessionID.length > 0 && self.lastSeq != nil) {
@@ -1387,70 +1147,90 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         [self sendJSON:resume];
         [self logMessage:@"Sent Gateway Resume (Op 6)."];
     } else {
-        // Identify as a separate desktop client session with user-client capabilities (16381):
-        // 1) Prevents session collision with Discord's native iOS session (stops activity flickering)
-        // 2) Enables READY_SUPPLEMENTAL merged_presences (auto-populates Copy Someone's Activity)
-        NSMutableDictionary *d = [@{
+        // Presence intentionally omitted from Op 2 Identify — sent via Op 3 after READY
+        NSDictionary *d = @{
             @"token": token,
-            @"capabilities": @16381,
             @"properties": @{
-                @"os": @"Windows",
-                @"browser": @"Discord Client",
-                @"release_channel": @"stable",
-                @"client_version": @"1.0.9163",
-                @"os_version": @"10.0.19045",
-                @"os_arch": @"x64",
-                @"app_arch": @"x64",
-                @"system_locale": @"en-US",
-                @"browser_user_agent": @"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) discord/1.0.9163 Chrome/128.0.6613.186 Electron/32.2.2 Safari/537.36",
-                @"browser_version": @"32.2.2"
-            },
-            @"compress": @NO,
-            @"client_state": @{
-                @"guild_versions": @{}
+                @"os": @"iOS",
+                @"browser": @"Discord iOS",
+                @"device": @"iPhone"
             }
-        } mutableCopy];
-
-        if ([ud boolForKey:kRPCEnabled]) {
-            NSDictionary *initialPresence = [self buildPresenceData];
-            d[@"presence"] = initialPresence;
-            self.lastPresenceSentAt = [[NSDate date] timeIntervalSince1970];
-        } else {
-            d[@"presence"] = @{
-                @"status": @"unknown",
-                @"since": @0,
-                @"activities": @[],
-                @"afk": @NO
-            };
-        }
+        };
 
         [self sendJSON:@{ @"op": @2, @"d": d }];
-        [self logMessage:([ud boolForKey:kRPCEnabled] ? @"Sent Gateway Identify (Op 2 • Desktop v9)." : @"Sent Passive Identify (Activity Scanner v9).")];
+        BOOL rpcOn = [[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled];
+        [self logMessage:(rpcOn ? @"Sent Gateway Identify (Op 2)." : @"Sent Passive Identify (Activity Scanner).")];
     }
+}
+
+- (void)scheduleBackoffReconnectClearSession:(BOOL)clearSession reason:(NSString *)reason {
+    if (self.fatalCloseHit) return;
+
+    if (self.retryCount >= 3) {
+        [self disconnectForceFreshSession:clearSession status:@"Paused after 3 retries — tap Apply"];
+        [self logMessage:[NSString stringWithFormat:@"%@ (retry cap reached).", reason ?: @"Disconnected"]];
+        return;
+    }
+
+    BOOL shouldReconnect = ([[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled] || self.passiveListenerActive);
+    if (!shouldReconnect) {
+        [self disconnectForceFreshSession:clearSession status:@"Disconnected"];
+        return;
+    }
+
+    NSTimeInterval delay = 15.0 * (1 << self.retryCount); // 15s, 30s, 60s
+    self.retryCount++;
+    [self logMessage:[NSString stringWithFormat:@"%@ Retrying in %.0fs (%ld/3).", reason ?: @"Reconnecting.", delay, (long)self.retryCount]];
+    [self disconnectForceFreshSession:clearSession status:[NSString stringWithFormat:@"Reconnecting in %.0fs...", delay]];
+
+    __weak typeof(self) weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        __strong typeof(weakSelf) strongSelf = weakSelf;
+        if (!strongSelf || strongSelf.fatalCloseHit) return;
+        if ([[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled] || strongSelf.passiveListenerActive) {
+            [strongSelf connectIfEnabled];
+        }
+    });
 }
 
 - (void)listenOnTask:(NSURLSessionWebSocketTask *)task {
     if (!task) return;
     __weak typeof(self) weakSelf = self;
     [task receiveMessageWithCompletionHandler:^(NSURLSessionWebSocketMessage * _Nullable message, NSError * _Nullable error) {
-        __strong typeof(weakSelf) strongSelf = weakSelf;
-        if (!strongSelf || strongSelf.wsTask != task) return;
-
         if (error) {
             NSInteger closeCode = task.closeCode;
-            BOOL clearSession = (closeCode == 4000 || closeCode == 4002 || closeCode == 4004 ||
-                                 closeCode == 4007 || closeCode == 4009 || closeCode >= 4010);
-            [strongSelf logMessage:[NSString stringWithFormat:@"Socket closed (code %ld): %@", (long)closeCode, error.localizedDescription]];
-            [strongSelf disconnectForceFreshSession:clearSession];
+            dispatch_async(dispatch_get_main_queue(), ^{
+                __strong typeof(weakSelf) strongSelf = weakSelf;
+                if (!strongSelf || strongSelf.wsTask != task) return;
 
-            if (closeCode == 4004) {
-                [strongSelf updateStatus:@"Invalid Token (4004)"];
-                return;
-            }
+                strongSelf.isConnected = NO;
+                strongSelf.isConnecting = NO;
+                [strongSelf logMessage:[NSString stringWithFormat:@"Socket closed (code %ld): %@", (long)closeCode, error.localizedDescription]];
 
-            strongSelf.reconnectAttempt = MIN(strongSelf.reconnectAttempt + 1, 5);
-            NSTimeInterval delay = MIN(20.0, 3.0 * strongSelf.reconnectAttempt);
-            [strongSelf scheduleReconnectWithDelay:delay];
+                BOOL fatal = (closeCode == 4004 || closeCode == 4015 || (closeCode >= 4010 && closeCode <= 4014));
+                if (fatal) {
+                    strongSelf.fatalCloseHit = YES;
+                    strongSelf.passiveListenerActive = NO;
+                    strongSelf.pendingLookupQuery = nil;
+                    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+                    NSString *msg;
+                    if (closeCode == 4004) {
+                        strongSelf.sessionToken = nil;
+                        [ud removeObjectForKey:kRPCToken];
+                        [ud setBool:NO forKey:kRPCEnabled];
+                        [ud synchronize];
+                        msg = @"Stopped: Token rejected (4004)";
+                    } else {
+                        [ud setBool:NO forKey:kRPCEnabled];
+                        [ud synchronize];
+                        msg = [NSString stringWithFormat:@"Stopped: Fatal close %ld", (long)closeCode];
+                    }
+                    [strongSelf disconnectForceFreshSession:YES status:msg];
+                    return;
+                }
+
+                [strongSelf scheduleBackoffReconnectClearSession:NO reason:@"Socket disconnected."];
+            });
             return;
         }
 
@@ -1458,98 +1238,90 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
             ? [message.string dataUsingEncoding:NSUTF8StringEncoding]
             : message.data;
 
+        NSDictionary *json = nil;
         if (rawData) {
-            NSDictionary *json = [NSJSONSerialization JSONObjectWithData:rawData options:0 error:nil];
-            if ([json isKindOfClass:[NSDictionary class]]) {
+            id parsed = [NSJSONSerialization JSONObjectWithData:rawData options:0 error:nil];
+            if ([parsed isKindOfClass:[NSDictionary class]]) {
+                json = (NSDictionary *)parsed;
+            }
+        }
+
+        NSInteger op = json ? crpc_int(json[@"op"], -1) : -1;
+        BOOL stopListening = (op == 7 || op == 9);
+
+        if (json) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                __strong typeof(weakSelf) strongSelf = weakSelf;
+                if (!strongSelf || strongSelf.wsTask != task) return;
+
                 id seq = json[@"s"];
                 if (seq && ![seq isKindOfClass:[NSNull class]]) {
                     strongSelf.lastSeq = seq;
                 }
 
-                NSInteger op = crpc_int(json[@"op"], -1);
                 NSString *eventType = crpc_str(json[@"t"], nil);
-                id rawD = json[@"d"];
-                NSDictionary *d = [rawD isKindOfClass:[NSDictionary class]] ? rawD : nil;
+                NSDictionary *d = [json[@"d"] isKindOfClass:[NSDictionary class]] ? json[@"d"] : nil;
 
                 if (op == 10 && d) {
                     double interval = crpc_double(d[@"heartbeat_interval"], 0);
                     if (interval > 0) [strongSelf startHeartbeat:interval];
                     [strongSelf sendIdentifyOrResume];
                 } else if (op == 11) {
-                    strongSelf.heartbeatAckReceived = YES;
-                    strongSelf.missedHeartbeatAcks = 0;
                     if (strongSelf.lastHeartbeatSentAt > 0) {
                         strongSelf.lastPingMs = (NSInteger)llround(([[NSDate date] timeIntervalSince1970] - strongSelf.lastHeartbeatSentAt) * 1000.0);
                     }
                 } else if (op == 1) {
                     id s = strongSelf.lastSeq ?: [NSNull null];
                     [strongSelf sendJSON:@{ @"op": @1, @"d": s }];
-                } else if (op == 0) {
-                    if (d) {
-                        [strongSelf ingestGatewayPayloadForPresences:eventType data:d];
-                    }
+                } else if (op == 0 && d) {
+                    [strongSelf ingestGatewayPayloadForPresences:eventType data:d];
 
-                    if ([eventType isEqualToString:@"READY"] && d) {
+                    if ([eventType isEqualToString:@"READY"]) {
                         strongSelf.isConnecting = NO;
                         strongSelf.isConnected = YES;
-                        strongSelf.reconnectAttempt = 0;
+                        strongSelf.retryCount = 0;
                         NSString *sid = crpc_str(d[@"session_id"], nil);
                         if (sid) strongSelf.sessionID = sid;
                         NSString *rurl = crpc_str(d[@"resume_gateway_url"], nil);
                         if (rurl) strongSelf.resumeGatewayURL = rurl;
-                        strongSelf.lastPresenceFingerprint = nil;
                         BOOL rpcOn = [[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled];
                         [strongSelf updateStatus:(rpcOn ? @"Connected • Activity Live" : @"Scanner Connected")];
                         [strongSelf logMessage:(rpcOn ? @"Gateway READY • Presence Active." : @"Gateway READY • Scanning Activities.")];
 
                         if (rpcOn) {
-                            NSUInteger readyGen = strongSelf.connectionGeneration;
-                            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(800 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
-                                if (strongSelf.connectionGeneration == readyGen && strongSelf.isConnected) {
-                                    [strongSelf flushPresenceForce:YES];
-                                }
+                            [strongSelf flushPresenceNow];
+                        }
+                        if (strongSelf.pendingLookupQuery.length > 0) {
+                            NSString *pending = [strongSelf.pendingLookupQuery copy];
+                            strongSelf.pendingLookupQuery = nil;
+                            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(500 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
+                                [strongSelf requestPresenceLookupForQuery:pending];
                             });
                         }
                     } else if ([eventType isEqualToString:@"RESUMED"]) {
                         strongSelf.isConnecting = NO;
                         strongSelf.isConnected = YES;
-                        strongSelf.reconnectAttempt = 0;
+                        strongSelf.retryCount = 0;
                         [strongSelf updateStatus:@"Connected • Session Resumed"];
                         [strongSelf logMessage:@"Gateway Session Resumed."];
-                        [strongSelf flushPresenceForce:YES];
-                    } else if ([eventType isEqualToString:@"SESSIONS_REPLACE"] && [rawD isKindOfClass:[NSArray class]]) {
-                        // Auto-heal only if Discord dropped our dedicated session's activity server-side
-                        if ([[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled] && strongSelf.sessionID.length > 0) {
-                            for (id item in (NSArray *)rawD) {
-                                if (![item isKindOfClass:[NSDictionary class]]) continue;
-                                NSDictionary *sess = (NSDictionary *)item;
-                                if ([crpc_str(sess[@"session_id"], @"") isEqualToString:strongSelf.sessionID]) {
-                                    NSArray *acts = [sess[@"activities"] isKindOfClass:[NSArray class]] ? sess[@"activities"] : @[];
-                                    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
-                                    if (acts.count == 0 && (now - strongSelf.lastPresenceSentAt) > 10.0) {
-                                        [strongSelf logMessage:@"Server cleared session activity — restoring..."];
-                                        [strongSelf flushPresenceForce:YES];
-                                    }
-                                    break;
-                                }
-                            }
-                        }
+                        [strongSelf flushPresenceNow];
                     }
                 } else if (op == 7) {
-                    [strongSelf logMessage:@"Gateway requested reconnect (Op 7)."];
-                    [strongSelf disconnectForceFreshSession:NO];
-                    [strongSelf scheduleReconnectWithDelay:2.0];
-                    return;
+                    [strongSelf scheduleBackoffReconnectClearSession:NO reason:@"Gateway requested reconnect (Op 7)."];
                 } else if (op == 9) {
-                    BOOL resumable = crpc_bool(rawD, NO);
-                    [strongSelf logMessage:[NSString stringWithFormat:@"Invalid Session (Op 9, resumable=%d).", resumable]];
-                    [strongSelf disconnectForceFreshSession:!resumable];
-                    [strongSelf scheduleReconnectWithDelay:3.0];
-                    return;
+                    BOOL resumable = crpc_bool(json[@"d"], NO);
+                    [strongSelf scheduleBackoffReconnectClearSession:!resumable
+                                                              reason:[NSString stringWithFormat:@"Invalid Session (Op 9, resumable=%d).", resumable]];
                 }
+            });
+        }
+
+        if (!stopListening) {
+            __strong typeof(weakSelf) strongSelf = weakSelf;
+            if (strongSelf && strongSelf.wsTask == task) {
+                [strongSelf listenOnTask:task];
             }
         }
-        [strongSelf listenOnTask:task];
     }];
 }
 
@@ -1563,7 +1335,6 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         @"details_url":   [ud stringForKey:kRPCDetailsURL] ?: @"",
         @"state":         [ud stringForKey:kRPCState] ?: @"",
         @"state_url":     [ud stringForKey:kRPCStateURL] ?: @"",
-        @"state_pos":     @([ud integerForKey:kRPCStatePos]),
         @"line3":         [ud stringForKey:kRPCLine3] ?: @"",
         @"line3_mode":    @([ud integerForKey:kRPCLine3Mode]),
         @"type":          @([ud integerForKey:kRPCType]),
@@ -1594,7 +1365,6 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 - (void)applyConfigDictionary:(NSDictionary *)rawDict preserveTimer:(BOOL)preserveTimer {
     if (![rawDict isKindOfClass:[NSDictionary class]]) return;
 
-    // Auto-detect raw Discord API activity JSON as well as our native JSON format
     NSDictionary *dict = rawDict;
     if ([rawDict[@"assets"] isKindOfClass:[NSDictionary class]] ||
         [rawDict[@"party"] isKindOfClass:[NSDictionary class]] ||
@@ -1609,17 +1379,14 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     [ud setObject:crpc_str(dict[@"details_url"], @"") forKey:kRPCDetailsURL];
     [ud setObject:crpc_str(dict[@"state"], @"") forKey:kRPCState];
     [ud setObject:crpc_str(dict[@"state_url"], @"") forKey:kRPCStateURL];
-    [ud setInteger:MIN(MAX(crpc_int(dict[@"state_pos"], 0), 0), 2) forKey:kRPCStatePos];
     [ud setObject:crpc_str(dict[@"line3"], @"") forKey:kRPCLine3];
-    [ud setInteger:MIN(MAX(crpc_int(dict[@"line3_mode"], 0), 0), 2) forKey:kRPCLine3Mode];
+    [ud setInteger:crpc_int(dict[@"line3_mode"], 0) forKey:kRPCLine3Mode];
     [ud setInteger:crpc_int(dict[@"type"], 0) forKey:kRPCType];
     [ud setInteger:crpc_int(dict[@"display_type"], 0) forKey:kRPCDisplayType];
     [ud setObject:crpc_str(dict[@"online_status"], @"online") forKey:kRPCOnlineStatus];
     [ud setObject:crpc_str(dict[@"platform"], @"ios") forKey:kRPCPlatform];
     [ud setObject:crpc_str(dict[@"stream_url"], @"") forKey:kRPCStreamURL];
 
-    // Preserve user's saved App ID if imported JSON (e.g. Spotify) has an empty app_id,
-    // so external image URLs like https://i.scdn.co/image/... still proxy cleanly!
     NSString *incomingAppID = crpc_str(dict[@"app_id"], @"");
     if (incomingAppID.length > 0) {
         [ud setObject:incomingAppID forKey:kRPCAppID];
@@ -1639,7 +1406,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         : (pCur > 0 && pMax >= pCur);
     [ud setBool:pEnabled forKey:kRPCPartyEnabled];
     [ud setObject:crpc_str(dict[@"party_label"], @"") forKey:kRPCPartyLabel];
-    [ud setInteger:MIN(MAX(crpc_int(dict[@"party_mode"], 0), 0), 2) forKey:kRPCPartyMode];
+    [ud setInteger:crpc_int(dict[@"party_mode"], 0) forKey:kRPCPartyMode];
     [ud setInteger:pCur forKey:kRPCPartyCurrent];
     [ud setInteger:pMax forKey:kRPCPartyMax];
 
@@ -1672,15 +1439,17 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
             if (presets.count > 1) {
                 NSTimeInterval interval = MAX(20.0, [ud doubleForKey:kRPCRotateInterval]);
                 self.rotationTimer = [NSTimer scheduledTimerWithTimeInterval:interval repeats:YES block:^(NSTimer * _Nonnull timer) {
+                    __strong typeof(weakSelf) strongSelf = weakSelf;
+                    if (!strongSelf || !strongSelf.isConnected || strongSelf.fatalCloseHit) return;
                     NSArray *list = [[NSUserDefaults standardUserDefaults] arrayForKey:kRPCPresets];
                     if (list.count < 2) return;
-                    weakSelf.rotationIndex = (weakSelf.rotationIndex + 1) % list.count;
-                    NSDictionary *entry = list[weakSelf.rotationIndex];
+                    strongSelf.rotationIndex = (strongSelf.rotationIndex + 1) % list.count;
+                    NSDictionary *entry = list[strongSelf.rotationIndex];
                     NSDictionary *cfg = entry[@"config"];
                     if ([cfg isKindOfClass:[NSDictionary class]]) {
-                        [weakSelf applyConfigDictionary:cfg preserveTimer:YES];
-                        [weakSelf schedulePresenceUpdate];
-                        [weakSelf logMessage:[NSString stringWithFormat:@"Rotated to preset: %@", entry[@"title"] ?: @"Preset"]];
+                        [strongSelf applyConfigDictionary:cfg preserveTimer:YES];
+                        [strongSelf schedulePresenceUpdate];
+                        [strongSelf logMessage:[NSString stringWithFormat:@"Rotated to preset: %@", entry[@"title"] ?: @"Preset"]];
                     }
                 }];
             }
@@ -1688,8 +1457,10 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 
         if ([self usesDynamicVariables]) {
             self.variableTimer = [NSTimer scheduledTimerWithTimeInterval:30.0 repeats:YES block:^(NSTimer * _Nonnull timer) {
-                if ([[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled] && weakSelf.isConnected) {
-                    [weakSelf schedulePresenceUpdate];
+                __strong typeof(weakSelf) strongSelf = weakSelf;
+                if (!strongSelf || strongSelf.fatalCloseHit) return;
+                if ([[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled] && strongSelf.isConnected) {
+                    [strongSelf schedulePresenceUpdate];
                 }
             }];
         }
@@ -1698,13 +1469,14 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 
 @end
 
-#pragma mark - Copy Someone's Activity Picker
+#pragma mark - Copy Someone's Activity Picker (Manual Scan Only)
 
 @interface CustomRPCCopyActivityViewController : UIViewController <UITableViewDataSource, UITableViewDelegate, UISearchBarDelegate>
 
 @property (nonatomic, copy) void (^onAppliedConfig)(void);
 @property (nonatomic, strong) UISearchBar *searchBar;
 @property (nonatomic, strong) UILabel *hintLabel;
+@property (nonatomic, strong) UIButton *scanButton;
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) NSArray<NSDictionary *> *allEntries;
 @property (nonatomic, strong) NSArray<NSDictionary *> *filteredEntries;
@@ -1741,6 +1513,14 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     self.hintLabel.translatesAutoresizingMaskIntoConstraints = NO;
     [self.view addSubview:self.hintLabel];
 
+    self.scanButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    self.scanButton.layer.cornerRadius = 8;
+    self.scanButton.titleLabel.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
+    [self.scanButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    [self.scanButton addTarget:self action:@selector(scanButtonTapped) forControlEvents:UIControlEventTouchUpInside];
+    self.scanButton.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:self.scanButton];
+
     self.tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStyleInsetGrouped];
     self.tableView.dataSource = self;
     self.tableView.delegate = self;
@@ -1756,7 +1536,12 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         [self.hintLabel.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:16],
         [self.hintLabel.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-16],
 
-        [self.tableView.topAnchor constraintEqualToAnchor:self.hintLabel.bottomAnchor constant:6],
+        [self.scanButton.topAnchor constraintEqualToAnchor:self.hintLabel.bottomAnchor constant:6],
+        [self.scanButton.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:16],
+        [self.scanButton.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-16],
+        [self.scanButton.heightAnchor constraintEqualToConstant:36],
+
+        [self.tableView.topAnchor constraintEqualToAnchor:self.scanButton.bottomAnchor constant:6],
         [self.tableView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
         [self.tableView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
         [self.tableView.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor]
@@ -1765,8 +1550,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(reloadData) name:kRPCPresencesNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(reloadData) name:kRPCStatusNotification object:nil];
 
-    [CustomRPCManager shared].lookupStatusText = @"";
-    [[CustomRPCManager shared] startPassiveListenerForCopy];
+    // Auto-connect intentionally removed to prevent surprise duplicate Gateway sessions
     [self reloadData];
 }
 
@@ -1777,6 +1561,20 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 
 - (void)closeTapped {
     [self dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (void)scanButtonTapped {
+    CustomRPCManager *mgr = [CustomRPCManager shared];
+    if (mgr.isConnected || mgr.isConnecting) {
+        [mgr stopPassiveListenerIfRPCDisabled];
+        if ([[NSUserDefaults standardUserDefaults] boolForKey:kRPCEnabled]) {
+            self.hintLabel.text = @"RPC is active, so the connection stays open. Use Fetch ID to search.";
+        }
+    } else {
+        [mgr resetRetryStateForUserAction];
+        [mgr startPassiveListenerForCopy];
+    }
+    [self reloadData];
 }
 
 - (void)fetchTapped {
@@ -1796,12 +1594,14 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
             NSString *val = ac.textFields.firstObject.text;
             if (val.length > 0) {
                 self.searchBar.text = val;
+                [[CustomRPCManager shared] resetRetryStateForUserAction];
                 [[CustomRPCManager shared] requestPresenceLookupForQuery:val];
                 [self reloadData];
             }
         }]];
         [self presentViewController:ac animated:YES completion:nil];
     } else {
+        [[CustomRPCManager shared] resetRetryStateForUserAction];
         [[CustomRPCManager shared] requestPresenceLookupForQuery:q];
     }
 }
@@ -1811,14 +1611,24 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     self.allEntries = [mgr allDetectedActivityEntries];
     [self applyFilter];
 
-    if (![mgr hasValidToken]) {
-        self.hintLabel.text = @"Token missing — open any Discord channel first, then reopen this menu.";
-    } else if (mgr.lookupStatusText.length > 0) {
-        self.hintLabel.text = [NSString stringWithFormat:@"%@  (%lu live detected)", mgr.lookupStatusText, (unsigned long)self.allEntries.count];
-    } else if (self.allEntries.count == 0) {
-        self.hintLabel.text = [NSString stringWithFormat:@"Status: %@. Waiting for live friend/server activities... Paste a User ID or username and tap 'Fetch ID'.", mgr.statusText];
+    if (mgr.isConnected || mgr.isConnecting) {
+        [self.scanButton setTitle:(mgr.isConnected ? @"Stop Live Scan" : @"Connecting... (Tap to Cancel)") forState:UIControlStateNormal];
+        self.scanButton.backgroundColor = [UIColor systemRedColor];
     } else {
-        self.hintLabel.text = [NSString stringWithFormat:@"%lu live activities found. Tap any row to Copy JSON or Load directly.", (unsigned long)self.allEntries.count];
+        [self.scanButton setTitle:@"Start Live Scan" forState:UIControlStateNormal];
+        self.scanButton.backgroundColor = [UIColor systemPurpleColor];
+    }
+
+    if (![mgr hasValidToken]) {
+        self.hintLabel.text = @"Token missing — open any Discord channel first so an in-memory API token is captured.";
+    } else if (mgr.fatalCloseHit) {
+        self.hintLabel.text = [NSString stringWithFormat:@"%@ — tap 'Start Live Scan' only after verifying your session.", mgr.statusText];
+    } else if (!mgr.isConnected && !mgr.isConnecting && self.allEntries.count == 0) {
+        self.hintLabel.text = @"Tap 'Start Live Scan' or 'Fetch ID' to connect (auto-connect disabled for session safety).";
+    } else if (self.allEntries.count == 0) {
+        self.hintLabel.text = [NSString stringWithFormat:@"Status: %@. Waiting for live friend/server activities... Tap 'Fetch ID' to look up a specific User ID.", mgr.statusText];
+    } else {
+        self.hintLabel.text = [NSString stringWithFormat:@"%lu live activities found. Tap any row to Copy JSON (name, details, images, party) or Load directly.", (unsigned long)self.allEntries.count];
     }
 }
 
@@ -1851,6 +1661,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 - (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar {
     [searchBar resignFirstResponder];
     if (searchBar.text.length > 0) {
+        [[CustomRPCManager shared] resetRetryStateForUserAction];
         [[CustomRPCManager shared] requestPresenceLookupForQuery:searchBar.text];
     }
 }
@@ -1875,19 +1686,26 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     NSString *userLabel = entry[@"user_label"] ?: entry[@"user_id"];
     NSString *actName = entry[@"activity_name"] ?: @"Activity";
 
+    NSInteger type = crpc_int(act[@"type"], 0);
+    NSString *typeBadge = @"[Playing]";
+    if (type == 1) typeBadge = @"[Streaming]";
+    else if (type == 2) typeBadge = @"[Listening]";
+    else if (type == 3) typeBadge = @"[Watching]";
+    else if (type == 5) typeBadge = @"[Competing]";
+
     NSString *det = crpc_str(act[@"details"], @"");
     NSString *st  = crpc_str(act[@"state"], @"");
     NSDictionary *assets = [act[@"assets"] isKindOfClass:[NSDictionary class]] ? act[@"assets"] : nil;
     BOOL hasImg = (crpc_str(assets[@"large_image"], @"").length > 0);
 
-    NSMutableArray *parts = [NSMutableArray array];
+    NSMutableArray *parts = [NSMutableArray arrayWithObject:typeBadge];
     if (det.length > 0) [parts addObject:det];
     if (st.length > 0) [parts addObject:st];
     if (hasImg) [parts addObject:@"[Image]"];
     if ([act[@"party"] isKindOfClass:[NSDictionary class]]) [parts addObject:@"[Party]"];
 
     cell.textLabel.text = [NSString stringWithFormat:@"%@ — %@", userLabel, actName];
-    cell.detailTextLabel.text = (parts.count > 0) ? [parts componentsJoinedByString:@" • "] : @"Tap to copy full activity JSON";
+    cell.detailTextLabel.text = [parts componentsJoinedByString:@" • "];
     return cell;
 }
 
@@ -1942,6 +1760,9 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 
 @interface CustomRPCViewController : UIViewController
 
+@property (nonatomic, strong) NSTimer *previewTickTimer;
+@property (nonatomic, strong) UIToolbar *keyboardToolbar;
+
 @property (nonatomic, strong) UIView *previewStatusDot;
 @property (nonatomic, strong) UILabel *previewHeaderLabel;
 @property (nonatomic, strong) UILabel *previewTitleLabel;
@@ -1964,7 +1785,6 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 @property (nonatomic, strong) UITextField *detailsURLField;
 @property (nonatomic, strong) UITextField *stateField;
 @property (nonatomic, strong) UITextField *stateURLField;
-@property (nonatomic, strong) UISegmentedControl *statePosControl;
 @property (nonatomic, strong) UITextField *line3Field;
 @property (nonatomic, strong) UISegmentedControl *line3ModeControl;
 @property (nonatomic, strong) UITextField *streamURLField;
@@ -1987,6 +1807,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 @property (nonatomic, strong) UITextField *smallImageField;
 @property (nonatomic, strong) UITextField *smallTextField;
 @property (nonatomic, strong) UITextField *smallURLField;
+@property (nonatomic, strong) UISwitch *externalProxySwitch;
 
 @property (nonatomic, strong) UITextField *btn1LabelField;
 @property (nonatomic, strong) UITextField *btn1URLField;
@@ -2003,6 +1824,24 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 
 @implementation CustomRPCViewController
 
+- (UIToolbar *)sharedKeyboardToolbar {
+    if (!self.keyboardToolbar) {
+        CGFloat width = (self.view.bounds.size.width > 0) ? self.view.bounds.size.width : 390.0;
+        UIToolbar *bar = [[UIToolbar alloc] initWithFrame:CGRectMake(0, 0, width, 44.0)];
+        bar.barStyle = UIBarStyleDefault;
+        UIBarButtonItem *flex = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
+        UIBarButtonItem *done = [[UIBarButtonItem alloc] initWithTitle:@"Done" style:UIBarButtonItemStyleDone target:self action:@selector(dismissKeyboard)];
+        bar.items = @[flex, done];
+        [bar sizeToFit];
+        self.keyboardToolbar = bar;
+    }
+    return self.keyboardToolbar;
+}
+
+- (void)dismissKeyboard {
+    [self.view endEditing:YES];
+}
+
 - (UITextField *)makeField:(NSString *)placeholder value:(NSString *)val {
     UITextField *tf = [[UITextField alloc] init];
     tf.placeholder = placeholder;
@@ -2012,6 +1851,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     tf.autocorrectionType = UITextAutocorrectionTypeNo;
     tf.autocapitalizationType = UITextAutocapitalizationTypeNone;
     tf.clearButtonMode = UITextFieldViewModeWhileEditing;
+    tf.inputAccessoryView = [self sharedKeyboardToolbar];
     [tf.heightAnchor constraintEqualToConstant:38].active = YES;
     [tf addTarget:self action:@selector(updateLivePreview) forControlEvents:UIControlEventEditingChanged];
     return tf;
@@ -2114,7 +1954,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Master Custom RPC v3";
+    self.title = @"Master Custom RPC";
     self.view.backgroundColor = [UIColor systemBackgroundColor];
 
     self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemClose
@@ -2223,13 +2063,9 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     self.detailsURLField = [self makeField:@"Text 1 Clickable URL (optional https://...)" value:[ud stringForKey:kRPCDetailsURL]];
     self.stateField = [self makeField:@"Text 2 (Line 2 — State)" value:[ud stringForKey:kRPCState]];
     self.stateURLField = [self makeField:@"Text 2 Clickable URL (optional https://...)" value:[ud stringForKey:kRPCStateURL]];
-    self.statePosControl = [[UISegmentedControl alloc] initWithItems:@[@"Under Text 1", @"Right of Text 1", @"Left of Text 1"]];
-    self.statePosControl.selectedSegmentIndex = MIN(MAX([ud integerForKey:kRPCStatePos], 0), 2);
-    [self.statePosControl addTarget:self action:@selector(updateLivePreview) forControlEvents:UIControlEventValueChanged];
-
     self.line3Field = [self makeField:@"Text 3 (Line 3 — Extra Text under Name)" value:[ud stringForKey:kRPCLine3]];
-    self.line3ModeControl = [[UISegmentedControl alloc] initWithItems:@[@"Under Text 2", @"Right of Text 2", @"Left of Text 2"]];
-    self.line3ModeControl.selectedSegmentIndex = MIN(MAX([ud integerForKey:kRPCLine3Mode], 0), 2);
+    self.line3ModeControl = [[UISegmentedControl alloc] initWithItems:@[@"Line 3 Separate", @"Merge w/ Line 2"]];
+    self.line3ModeControl.selectedSegmentIndex = ([ud integerForKey:kRPCLine3Mode] == 1) ? 1 : 0;
     [self.line3ModeControl addTarget:self action:@selector(updateLivePreview) forControlEvents:UIControlEventValueChanged];
     self.streamURLField = [self makeField:@"Twitch / YouTube URL (for Stream style)" value:[ud stringForKey:kRPCStreamURL]];
 
@@ -2237,7 +2073,6 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     [stack addArrangedSubview:self.detailsField];
     [stack addArrangedSubview:self.detailsURLField];
     [stack addArrangedSubview:self.stateField];
-    [stack addArrangedSubview:self.statePosControl];
     [stack addArrangedSubview:self.stateURLField];
     [stack addArrangedSubview:self.line3Field];
     [stack addArrangedSubview:self.line3ModeControl];
@@ -2288,8 +2123,8 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     self.partyLabelField = [self makeField:@"Party Text (edit to In Team, Solo, anything)" value:[ud stringForKey:kRPCPartyLabel]];
     [self.partyControlsStack addArrangedSubview:self.partyLabelField];
 
-    self.partyModeControl = [[UISegmentedControl alloc] initWithItems:@[@"Right of Text 2", @"Left of Text 2", @"Party Own Line"]];
-    self.partyModeControl.selectedSegmentIndex = MIN(MAX([ud integerForKey:kRPCPartyMode], 0), 2);
+    self.partyModeControl = [[UISegmentedControl alloc] initWithItems:@[@"Party Own Line (Keep Text 2 Separate)", @"Beside Text 2"]];
+    self.partyModeControl.selectedSegmentIndex = ([ud integerForKey:kRPCPartyMode] == 1) ? 1 : 0;
     [self.partyModeControl addTarget:self action:@selector(updateLivePreview) forControlEvents:UIControlEventValueChanged];
     [self.partyControlsStack addArrangedSubview:self.partyModeControl];
 
@@ -2333,13 +2168,13 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     [resetTimerBtn addTarget:self action:@selector(resetTimerTapped) forControlEvents:UIControlEventTouchUpInside];
     [stack addArrangedSubview:resetTimerBtn];
 
-    [stack addArrangedSubview:[self makeSectionHeader:@"APP ID & ARTWORK (DIRECT IMAGE/GIF URL OR ASSET KEY)"]];
+    [stack addArrangedSubview:[self makeSectionHeader:@"APP ID & ARTWORK (PREFER DEV PORTAL ASSET KEYS)"]];
     self.appIDField = [self makeField:@"Discord Application ID (Required for Images & Buttons)" value:[ud stringForKey:kRPCAppID]];
     self.appIDField.keyboardType = UIKeyboardTypeNumberPad;
-    self.largeImageField = [self makeField:@"Large Image URL (https://...png/gif) or Asset Key" value:[ud stringForKey:kRPCLargeImage]];
+    self.largeImageField = [self makeField:@"Large Image Asset Key (Dev Portal) or URL" value:[ud stringForKey:kRPCLargeImage]];
     self.largeTextField  = [self makeField:@"Large Image Hover Text (defaults to Text 3 if blank)" value:[ud stringForKey:kRPCLargeText]];
     self.largeURLField   = [self makeField:@"Large Image Clickable URL (optional)" value:[ud stringForKey:kRPCLargeURL]];
-    self.smallImageField = [self makeField:@"Small Badge Image URL or Asset Key" value:[ud stringForKey:kRPCSmallImage]];
+    self.smallImageField = [self makeField:@"Small Badge Asset Key (Dev Portal) or URL" value:[ud stringForKey:kRPCSmallImage]];
     self.smallTextField  = [self makeField:@"Small Badge Hover Text" value:[ud stringForKey:kRPCSmallText]];
     self.smallURLField   = [self makeField:@"Small Badge Clickable URL (optional)" value:[ud stringForKey:kRPCSmallURL]];
     [stack addArrangedSubview:self.appIDField];
@@ -2349,6 +2184,19 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     [stack addArrangedSubview:self.smallImageField];
     [stack addArrangedSubview:self.smallTextField];
     [stack addArrangedSubview:self.smallURLField];
+
+    UIStackView *proxyRow = [[UIStackView alloc] init];
+    proxyRow.axis = UILayoutConstraintAxisHorizontal;
+    proxyRow.alignment = UIStackViewAlignmentCenter;
+    UILabel *proxyLbl = [[UILabel alloc] init];
+    proxyLbl.text = @"Allow External URL Proxy (OFF = safer)";
+    proxyLbl.font = [UIFont systemFontOfSize:13 weight:UIFontWeightMedium];
+    proxyLbl.textColor = [UIColor secondaryLabelColor];
+    self.externalProxySwitch = [[UISwitch alloc] init];
+    self.externalProxySwitch.on = [ud boolForKey:kRPCAllowExternalProxy];
+    [proxyRow addArrangedSubview:proxyLbl];
+    [proxyRow addArrangedSubview:self.externalProxySwitch];
+    [stack addArrangedSubview:proxyRow];
 
     [stack addArrangedSubview:[self makeSectionHeader:@"CUSTOM BUTTONS (UP TO 2)"]];
     self.btn1LabelField = [self makeField:@"Button 1 Label" value:[ud stringForKey:kRPCBtn1Label]];
@@ -2382,7 +2230,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     self.triggerControl.selectedSegmentIndex = ([ud integerForKey:kRPCTriggerMode] == 1) ? 1 : 0;
     [stack addArrangedSubview:self.triggerControl];
 
-    [stack addArrangedSubview:[self makeSectionHeader:@"TOKEN & GATEWAY DIAGNOSTICS"]];
+    [stack addArrangedSubview:[self makeSectionHeader:@"TOKEN (IN-MEMORY ONLY) & GATEWAY DIAGNOSTICS"]];
     self.manualTokenField = [self makeField:@"Manual Token Override (Auto-captured if blank)" value:@""];
     self.manualTokenField.secureTextEntry = YES;
     [stack addArrangedSubview:self.manualTokenField];
@@ -2396,9 +2244,20 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refreshDiagnostics) name:kRPCStatusNotification object:nil];
     [self updateLivePreview];
     [self refreshDiagnostics];
+
+    __weak typeof(self) weakSelf = self;
+    self.previewTickTimer = [NSTimer scheduledTimerWithTimeInterval:1.0 repeats:YES block:^(NSTimer * _Nonnull timer) {
+        if (!weakSelf) {
+            [timer invalidate];
+            return;
+        }
+        [weakSelf updateLivePreview];
+    }];
 }
 
 - (void)dealloc {
+    [self.previewTickTimer invalidate];
+    self.previewTickTimer = nil;
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
@@ -2462,21 +2321,30 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     NSString *text3 = [[mgr resolveDynamicVariables:self.line3Field.text]
         stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
 
-    NSString *pLabel = [[mgr resolveDynamicVariables:self.partyLabelField.text]
-        stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    NSDictionary *computed = crpc_computeTextLines(text1,
-                                                   text2,
-                                                   self.statePosControl.selectedSegmentIndex,
-                                                   text3,
-                                                   self.line3ModeControl.selectedSegmentIndex,
-                                                   self.partySwitch.isOn,
-                                                   self.partyModeControl.selectedSegmentIndex,
-                                                   pLabel);
-    NSString *finalDetails = computed[@"details"] ?: @"";
-    NSString *finalState   = computed[@"state"] ?: @"";
-    NSString *finalLine3   = computed[@"line3"] ?: @"";
+    NSString *finalDetails = text1 ?: @"";
+    NSString *finalState   = text2 ?: @"";
+    NSString *finalLine3   = @"";
+
+    if (text3.length > 0) {
+        if (self.line3ModeControl.selectedSegmentIndex == 1) {
+            finalState = (finalState.length > 0) ? [NSString stringWithFormat:@"%@ • %@", finalState, text3] : text3;
+        } else {
+            finalLine3 = text3;
+        }
+    }
 
     if (self.partySwitch.isOn) {
+        NSString *pLabel = [[mgr resolveDynamicVariables:self.partyLabelField.text]
+            stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+        if (self.partyModeControl.selectedSegmentIndex == 0) {
+            if (finalState.length > 0) {
+                finalDetails = (finalDetails.length > 0) ? [NSString stringWithFormat:@"%@ • %@", finalDetails, finalState] : finalState;
+            }
+            finalState = pLabel ?: @"";
+        } else if (pLabel.length > 0) {
+            finalState = (finalState.length > 0) ? [NSString stringWithFormat:@"%@ • %@", finalState, pLabel] : pLabel;
+        }
+
         NSInteger pCur = [self.partyCurField.text integerValue];
         NSInteger pMax = [self.partyMaxField.text integerValue];
         if (pCur > 0 && pMax >= pCur) {
@@ -2498,8 +2366,15 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     if (dur > 0) {
         self.previewTimerLabel.text = [NSString stringWithFormat:@"00:01 / %02d:00", (int)dur];
     } else {
-        long long startMs = [mgr currentStartTimestampMs];
-        long long elapsedSec = MAX(0, (long long)([[NSDate date] timeIntervalSince1970] - (startMs / 1000.0)));
+        long long elapsedSec = 0;
+        if (self.elapsedHoursField.text.length > 0 || self.elapsedMinsField.text.length > 0) {
+            long long hrs = MAX(0, [self.elapsedHoursField.text longLongValue]);
+            long long mins = MAX(0, [self.elapsedMinsField.text longLongValue]);
+            elapsedSec = (hrs * 3600) + (mins * 60);
+        } else {
+            long long startMs = [mgr currentStartTimestampMs];
+            elapsedSec = MAX(0, (long long)([[NSDate date] timeIntervalSince1970] - (startMs / 1000.0)));
+        }
         long long hrs = elapsedSec / 3600;
         long long mins = (elapsedSec % 3600) / 60;
         long long secs = elapsedSec % 60;
@@ -2519,7 +2394,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 
 - (void)refreshDiagnostics {
     CustomRPCManager *mgr = [CustomRPCManager shared];
-    NSString *tokState = [mgr hasValidToken] ? @"Captured" : @"Missing (open any channel)";
+    NSString *tokState = [mgr hasValidToken] ? @"In-Memory Ready" : @"Missing (open any channel)";
     NSString *pingStr = (mgr.lastPingMs >= 0) ? [NSString stringWithFormat:@"%ld ms", (long)mgr.lastPingMs] : @"--";
     self.statusLabel.text = [NSString stringWithFormat:@"Status: %@  |  Token: %@  |  Ping: %@", mgr.statusText, tokState, pingStr];
 
@@ -2536,9 +2411,8 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     self.detailsURLField.text = [ud stringForKey:kRPCDetailsURL];
     self.stateField.text = [ud stringForKey:kRPCState];
     self.stateURLField.text = [ud stringForKey:kRPCStateURL];
-    self.statePosControl.selectedSegmentIndex = MIN(MAX([ud integerForKey:kRPCStatePos], 0), 2);
     self.line3Field.text = [ud stringForKey:kRPCLine3];
-    self.line3ModeControl.selectedSegmentIndex = MIN(MAX([ud integerForKey:kRPCLine3Mode], 0), 2);
+    self.line3ModeControl.selectedSegmentIndex = ([ud integerForKey:kRPCLine3Mode] == 1) ? 1 : 0;
     self.streamURLField.text = [ud stringForKey:kRPCStreamURL];
     self.appIDField.text = [ud stringForKey:kRPCAppID];
     self.largeImageField.text = [ud stringForKey:kRPCLargeImage];
@@ -2560,12 +2434,14 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     self.partySwitch.on = partyOn;
     self.partyControlsStack.hidden = !partyOn;
     self.partyLabelField.text = [ud stringForKey:kRPCPartyLabel];
-    self.partyModeControl.selectedSegmentIndex = MIN(MAX([ud integerForKey:kRPCPartyMode], 0), 2);
+    self.partyModeControl.selectedSegmentIndex = ([ud integerForKey:kRPCPartyMode] == 1) ? 1 : 0;
     self.partyCurField.text = (pCur > 0) ? [NSString stringWithFormat:@"%ld", (long)pCur] : @"";
     self.partyMaxField.text = (pMax > 0) ? [NSString stringWithFormat:@"%ld", (long)pMax] : @"";
 
     double dur = [ud doubleForKey:kRPCDurationMins];
     self.durationMinsField.text = (dur > 0) ? [NSString stringWithFormat:@"%.0f", dur] : @"";
+    self.elapsedHoursField.text = @"";
+    self.elapsedMinsField.text = @"";
 
     NSInteger savedType = [ud integerForKey:kRPCType];
     self.typeControl.selectedSegmentIndex = (savedType == 5) ? 4 : MIN(MAX(savedType, 0), 3);
@@ -2619,6 +2495,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         return;
     }
 
+    __weak typeof(self) weakSelf = self;
     UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"Load or Delete Preset"
                                                                    message:@"Loading keeps your active timer running."
                                                             preferredStyle:UIAlertControllerStyleActionSheet];
@@ -2628,14 +2505,14 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         [sheet addAction:[UIAlertAction actionWithTitle:title style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
             NSDictionary *cfg = item[@"config"];
             [[CustomRPCManager shared] applyConfigDictionary:cfg preserveTimer:YES];
-            [self reloadFieldsFromDefaults];
+            [weakSelf reloadFieldsFromDefaults];
             [[CustomRPCManager shared] schedulePresenceUpdate];
         }]];
     }
     [sheet addAction:[UIAlertAction actionWithTitle:@"Delete All Presets" style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
         [ud removeObjectForKey:kRPCPresets];
         [ud synchronize];
-        [self showToast:@"All presets cleared."];
+        [weakSelf showToast:@"All presets cleared."];
     }]];
     [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
     if (sheet.popoverPresentationController) {
@@ -2679,6 +2556,8 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 #pragma mark - Save & Apply
 
 - (void)resetTimerTapped {
+    self.elapsedHoursField.text = @"";
+    self.elapsedMinsField.text = @"";
     [[CustomRPCManager shared] resetTimerNow];
     [self updateLivePreview];
     [[CustomRPCManager shared] schedulePresenceUpdate];
@@ -2692,7 +2571,6 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     [ud setObject:self.detailsURLField.text ?: @"" forKey:kRPCDetailsURL];
     [ud setObject:self.stateField.text ?: @"" forKey:kRPCState];
     [ud setObject:self.stateURLField.text ?: @"" forKey:kRPCStateURL];
-    [ud setInteger:self.statePosControl.selectedSegmentIndex forKey:kRPCStatePos];
     [ud setObject:self.line3Field.text ?: @"" forKey:kRPCLine3];
     [ud setInteger:self.line3ModeControl.selectedSegmentIndex forKey:kRPCLine3Mode];
     [ud setObject:self.streamURLField.text ?: @"" forKey:kRPCStreamURL];
@@ -2703,6 +2581,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     [ud setObject:self.smallImageField.text ?: @"" forKey:kRPCSmallImage];
     [ud setObject:self.smallTextField.text ?: @"" forKey:kRPCSmallText];
     [ud setObject:self.smallURLField.text ?: @"" forKey:kRPCSmallURL];
+    [ud setBool:self.externalProxySwitch.isOn forKey:kRPCAllowExternalProxy];
     [ud setObject:self.btn1LabelField.text ?: @"" forKey:kRPCBtn1Label];
     [ud setObject:self.btn1URLField.text ?: @"" forKey:kRPCBtn1URL];
     [ud setObject:self.btn2LabelField.text ?: @"" forKey:kRPCBtn2Label];
@@ -2734,8 +2613,8 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
     }
 
     if (self.elapsedHoursField.text.length > 0 || self.elapsedMinsField.text.length > 0) {
-        double hrs = [self.elapsedHoursField.text doubleValue];
-        double mins = [self.elapsedMinsField.text doubleValue];
+        double hrs = MAX(0, [self.elapsedHoursField.text doubleValue]);
+        double mins = MAX(0, [self.elapsedMinsField.text doubleValue]);
         double totalSec = (hrs * 3600.0) + (mins * 60.0);
         double customStartMs = floor(([[NSDate date] timeIntervalSince1970] - totalSec) * 1000.0);
         [ud setDouble:customStartMs forKey:kRPCStartTime];
@@ -2745,30 +2624,38 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 }
 
 - (void)applyTapped {
+    [self dismissKeyboard];
     [self saveUIStateToDefaultsWithoutApplying];
-    [[CustomRPCManager shared] restartAutomationTimers];
-    [[CustomRPCManager shared] schedulePresenceUpdate];
+    CustomRPCManager *mgr = [CustomRPCManager shared];
+    if (self.enableSwitch.isOn) {
+        [mgr resetRetryStateForUserAction];
+    }
+    [mgr restartAutomationTimers];
+    [mgr schedulePresenceUpdate];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (void)closeTapped {
+    [self dismissKeyboard];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 @end
 
-#pragma mark - Safe Runtime Hooks, Shake Trigger & Window Presentation
+#pragma mark - Safe Runtime Hooks (Host-Filtered), Shake Trigger & Window Presentation
 
 @interface NSMutableURLRequest (CustomRPCTokenSwizzle)
 - (void)crpc_setValue:(NSString *)value forHTTPHeaderField:(NSString *)field;
 - (void)crpc_addValue:(NSString *)value forHTTPHeaderField:(NSString *)field;
+- (void)crpc_setAllHTTPHeaderFields:(NSDictionary<NSString *, NSString *> *)headerFields;
 @end
 
 @implementation NSMutableURLRequest (CustomRPCTokenSwizzle)
 
 - (void)crpc_setValue:(NSString *)value forHTTPHeaderField:(NSString *)field {
     if ([field isKindOfClass:[NSString class]] && [value isKindOfClass:[NSString class]]) {
-        if ([field caseInsensitiveCompare:@"Authorization"] == NSOrderedSame) {
+        if ([field caseInsensitiveCompare:@"Authorization"] == NSOrderedSame &&
+            crpc_isDiscordAPIRequest(self.URL)) {
             [[CustomRPCManager shared] captureToken:value];
         }
     }
@@ -2777,11 +2664,26 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 
 - (void)crpc_addValue:(NSString *)value forHTTPHeaderField:(NSString *)field {
     if ([field isKindOfClass:[NSString class]] && [value isKindOfClass:[NSString class]]) {
-        if ([field caseInsensitiveCompare:@"Authorization"] == NSOrderedSame) {
+        if ([field caseInsensitiveCompare:@"Authorization"] == NSOrderedSame &&
+            crpc_isDiscordAPIRequest(self.URL)) {
             [[CustomRPCManager shared] captureToken:value];
         }
     }
     [self crpc_addValue:value forHTTPHeaderField:field];
+}
+
+- (void)crpc_setAllHTTPHeaderFields:(NSDictionary<NSString *, NSString *> *)headerFields {
+    if ([headerFields isKindOfClass:[NSDictionary class]] && crpc_isDiscordAPIRequest(self.URL)) {
+        for (NSString *key in headerFields) {
+            if ([key isKindOfClass:[NSString class]] && [key caseInsensitiveCompare:@"Authorization"] == NSOrderedSame) {
+                id val = headerFields[key];
+                if ([val isKindOfClass:[NSString class]]) {
+                    [[CustomRPCManager shared] captureToken:(NSString *)val];
+                }
+            }
+        }
+    }
+    [self crpc_setAllHTTPHeaderFields:headerFields];
 }
 
 @end
@@ -2789,6 +2691,7 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
 @interface CustomRPCMenuPresenter : NSObject
 + (instancetype)shared;
 - (UIWindow *)activeKeyWindow;
+- (void)presentMenuFromTap;
 - (void)presentMenuIfNeeded;
 @end
 
@@ -2815,6 +2718,12 @@ static NSDictionary *crpc_computeTextLines(NSString *rawText1,
         }
     }
     return nil;
+}
+
+- (void)presentMenuFromTap {
+    if ([[NSUserDefaults standardUserDefaults] integerForKey:kRPCTriggerMode] == 0) {
+        [self presentMenuIfNeeded];
+    }
 }
 
 - (void)presentMenuIfNeeded {
@@ -2868,8 +2777,16 @@ static void crpc_swizzle(Class cls, SEL origSel, SEL swizSel) {
 __attribute__((constructor))
 static void initializeMasterCustomRPC(void) {
     @autoreleasepool {
+        // Immediately wipe any legacy stored token
+        NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+        if ([ud objectForKey:kRPCToken] != nil) {
+            [ud removeObjectForKey:kRPCToken];
+            [ud synchronize];
+        }
+
         crpc_swizzle([NSMutableURLRequest class], @selector(setValue:forHTTPHeaderField:), @selector(crpc_setValue:forHTTPHeaderField:));
         crpc_swizzle([NSMutableURLRequest class], @selector(addValue:forHTTPHeaderField:), @selector(crpc_addValue:forHTTPHeaderField:));
+        crpc_swizzle([NSMutableURLRequest class], @selector(setAllHTTPHeaderFields:), @selector(crpc_setAllHTTPHeaderFields:));
         crpc_swizzle([UIWindow class], @selector(motionEnded:withEvent:), @selector(crpc_motionEnded:withEvent:));
 
         [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification
@@ -2879,15 +2796,15 @@ static void initializeMasterCustomRPC(void) {
             UIWindow *win = [[CustomRPCMenuPresenter shared] activeKeyWindow];
             if (win && !objc_getAssociatedObject(win, kCRPCGestureAttachedKey)) {
                 UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:[CustomRPCMenuPresenter shared]
-                                                                                      action:@selector(presentMenuIfNeeded)];
+                                                                                      action:@selector(presentMenuFromTap)];
                 tap.numberOfTouchesRequired = 3;
                 tap.numberOfTapsRequired = 2;
                 tap.cancelsTouchesInView = NO;
                 [win addGestureRecognizer:tap];
                 objc_setAssociatedObject(win, kCRPCGestureAttachedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             }
+            // No auto-connect on app launch/foreground; timers only run when already connected
             [[CustomRPCManager shared] restartAutomationTimers];
-            [[CustomRPCManager shared] connectIfEnabled];
         }];
     }
 }
